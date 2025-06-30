@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
+import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
+import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/utils/constants/image_strings.dart';
+import 'package:on_time_delivery/utils/constants/sizes.dart';
+
+import 'widgets/profile_menu.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: OAppBar(
+        showBackArrow: true,
+        title: Text('Profile'),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(OSizes.defaultSpace),
+          child: Column(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: Column(
+                  children: [
+                    const CircularImage(
+                      image: OImages.appLogoPng,
+                      width: 80,
+                      height: 80,
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Change Profile Picture'),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: OSizes.spaceBtwItems / 2),
+              const Divider(),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              const SectionHeading(
+                text: 'Profile Information',
+                showActionButton: false,
+              ),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              ProfileMenu(
+                title: 'Name',
+                value: 'Amr Abdalfatah',
+                onPressed: () {},
+              ),
+              ProfileMenu(
+                title: 'Username',
+                value: 'amr_abdalfatah',
+                onPressed: () {},
+              ),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              const Divider(),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              const SectionHeading(
+                text: 'Personal Information',
+                showActionButton: false,
+              ),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              ProfileMenu(
+                title: 'User ID',
+                value: '45689',
+                icon: Iconsax.copy,
+                onPressed: () {},
+              ),
+              ProfileMenu(
+                title: 'E-mail',
+                value: 'amr@gmail.com',
+                onPressed: () {},
+              ),
+              ProfileMenu(
+                title: 'Phone Number',
+                value: '+201016716496',
+                onPressed: () {},
+              ),
+              ProfileMenu(
+                title: 'Gender',
+                value: 'Male',
+                onPressed: () {},
+              ),
+              ProfileMenu(
+                title: 'Date of Birth',
+                value: '15 Feb, 1994',
+                onPressed: () {},
+              ),
+              const Divider(),
+              const SizedBox(height: OSizes.spaceBtwItems),
+              Center(
+                child: TextButton(
+                  onPressed: () {},
+                  child: const Text(
+                    'Close Account',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

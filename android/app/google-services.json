@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "97971192994",
+    "project_id": "ontimedelivery-de749",
+    "storage_bucket": "ontimedelivery-de749.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:97971192994:android:3ca0c842d047820f28c3fb",
+        "android_client_info": {
+          "package_name": "com.amrabdalfatah.on_time_delivery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "97971192994-heheao8ehveoo8657j42besjpkjfg8ah.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.amrabdalfatah.on_time_delivery",
+            "certificate_hash": "6d0536cac369b0fa472625be582a89e683bf64d5"
+          }
+        },
+        {
+          "client_id": "97971192994-b3a1j4v0mgci92qijb1c0esvloostj5p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEyqRD-FcJtmVay9ly5cr1U2UUQeNlDXs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "97971192994-b3a1j4v0mgci92qijb1c0esvloostj5p.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "97971192994-kojps7o88f9572sbb001lgm9aj3cp895.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.amrabdalfatah.onTimeDelivery"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:on_time_delivery/common/widgets/custom_shapes/containers/primary_header_container.dart';
+import 'package:on_time_delivery/common/widgets/custom_shapes/containers/search_container.dart';
+import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
+import 'package:on_time_delivery/common/widgets/products/product_cards/product_card_vertical.dart';
+import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/features/shop/screens/all_products/all_products.dart';
+import 'package:on_time_delivery/features/shop/screens/home/widgets/home_appbar.dart';
+import 'package:on_time_delivery/features/shop/screens/home/widgets/home_categories.dart';
+import 'package:on_time_delivery/features/shop/screens/home/widgets/promo_slider.dart';
+import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/image_strings.dart';
+import 'package:on_time_delivery/utils/constants/sizes.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const PrimaryHeaderContainer(
+              child: Column(
+                children: [
+                  // Appbar
+                  HomeAppBar(),
+                  SizedBox(height: OSizes.spaceBtwSections),
+
+                  // Searchbar
+                  SearchContainer(text: "Search in Store"),
+                  SizedBox(height: OSizes.spaceBtwSections),
+
+                  // Categories
+                  Padding(
+                    padding: EdgeInsets.only(left: OSizes.defaultSpace),
+                    child: Column(
+                      children: [
+                        SectionHeading(
+                          text: 'Popular Categories',
+                          showActionButton: false,
+                          textColor: OColors.white,
+                        ),
+                        SizedBox(height: OSizes.spaceBtwItems),
+                        HomeCategories(),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: OSizes.spaceBtwSections),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(OSizes.defaultSpace),
+              child: Column(
+                children: [
+                  PromoSlider(banners: [OImages.appLogo, OImages.appLogoPng]),
+                  const SizedBox(height: OSizes.spaceBtwSections),
+                  SectionHeading(
+                    text: 'Popular Products',
+                    buttonClicked: () {
+                      Get.to(() => AllProductsScreen());
+                    },
+                  ),
+                  const SizedBox(height: OSizes.spaceBtwItems),
+                  GridLayout(
+                    itemCount: 4,
+                    itemBuilder: (_, index) => ProductCardVertical(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
