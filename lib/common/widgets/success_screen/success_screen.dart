@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:on_time_delivery/common/styles/spacing_styles.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
-import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class SuccessScreen extends StatelessWidget {
   const SuccessScreen({
@@ -21,12 +21,12 @@ class SuccessScreen extends StatelessWidget {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: OSpacingStyle.paddingWithAppbarHeight,
+          padding: OSpacingStyle.paddingWithAppbarHeight * 2,
           child: Column(
             children: [
-              Image(
-                image: AssetImage(image),
-                width: OHelperFunctions.screenWidth() * 0.6,
+              Lottie.asset(
+                image,
+                width: MediaQuery.of(context).size.width * 0.6,
               ),
               const SizedBox(height: OSizes.spaceBtwSections),
 

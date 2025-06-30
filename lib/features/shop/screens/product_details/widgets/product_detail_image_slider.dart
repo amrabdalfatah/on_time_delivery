@@ -23,14 +23,8 @@ class ProductImageSlider extends StatelessWidget {
             const SizedBox(
               height: 400,
               child: Padding(
-                padding: const EdgeInsets.all(
-                  OSizes.productImageRadius * 2,
-                ),
-                child: Center(
-                  child: Image(
-                    image: AssetImage(OImages.appLogo),
-                  ),
-                ),
+                padding: EdgeInsets.all(OSizes.productImageRadius * 2),
+                child: Center(child: Image(image: AssetImage(OImages.appLogo))),
               ),
             ),
             Positioned(
@@ -43,9 +37,8 @@ class ProductImageSlider extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const AlwaysScrollableScrollPhysics(),
                   itemCount: 6,
-                  separatorBuilder: (_, __) => const SizedBox(
-                    width: OSizes.spaceBtwItems,
-                  ),
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(width: OSizes.spaceBtwItems),
                   itemBuilder: (_, index) {
                     return RoundedImage(
                       width: 80,
@@ -61,12 +54,7 @@ class ProductImageSlider extends StatelessWidget {
             // AppBar Icon
             const OAppBar(
               showBackArrow: true,
-              actions: [
-                CircularIcon(
-                  icon: Iconsax.heart5,
-                  color: Colors.red,
-                ),
-              ],
+              actions: [CircularIcon(icon: Iconsax.heart5, color: Colors.red)],
             ),
           ],
         ),
