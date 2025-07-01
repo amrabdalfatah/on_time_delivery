@@ -1,16 +1,16 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:on_time_delivery/features/authentication/controllers/login/login_controller.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class SocialButtons extends StatelessWidget {
-  const SocialButtons({
-    super.key,
-  });
+  const SocialButtons({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(LoginController());
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -20,7 +20,7 @@ class SocialButtons extends StatelessWidget {
             borderRadius: BorderRadius.circular(100),
           ),
           child: IconButton(
-            onPressed: () {},
+            onPressed: () => controller.googleSignIn(),
             icon: const Image(
               width: OSizes.iconMd,
               height: OSizes.iconMd,

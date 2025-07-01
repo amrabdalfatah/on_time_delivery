@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:on_time_delivery/features/authentication/screens/login/login.dart';
 import 'package:on_time_delivery/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:on_time_delivery/features/authentication/screens/signup/verify_email.dart';
@@ -28,6 +29,8 @@ class AuthenticationRepository extends GetxController {
 
   /// Function to show Relevant Screen
   screenRedirect() async {
+    // localStorage.write('REMEMBER_ME_EMAIL', email.text.trim());
+    // localStorage.write('REMEMBER_ME_PASSWORD', password.text.trim());
     final user = _auth.currentUser;
     if (user != null) {
       if (user.emailVerified) {
@@ -46,6 +49,28 @@ class AuthenticationRepository extends GetxController {
 
   /* ----------------------- Email & Password Sign-in ----------------------- */
   /// [EmailAuthentication] - SignIn
+  Future<UserCredential> loginWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
+    try {
+      return await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
+      throw OFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
   /// [EmailAuthentication] - Register
   Future<UserCredential> registerWithEmailAndPassword(
     String email,
@@ -91,12 +116,45 @@ class AuthenticationRepository extends GetxController {
 
   /* ----------------------- Social Sign-in ----------------------- */
   /// [GoogleAuthentication] - Google
+  Future<UserCredential> signInWithGoogle() async {
+    try {
+      // Trigger the authentication flow
+      final GoogleSignInAccount? userAccount = await GoogleSignIn().signIn();
+
+      // Obtain the auth details from the request
+      final GoogleSignInAuthentication? googleAuth =
+          await userAccount?.authentication;
+
+      // Create a new credential
+      final credentials = GoogleAuthProvider.credential(
+        accessToken: googleAuth?.accessToken,
+        idToken: googleAuth?.idToken,
+      );
+
+      // Once signed in, return the UserCredential
+      return await _auth.signInWithCredential(credentials);
+    } on FirebaseAuthException catch (e) {
+      throw OFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      // if(kDebugMode) print('Error in signInWithGoogle: $e');
+      // return null;
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
   /// [FacebookAuthentication] - Facebook
 
   /* ----------------------- Logout ----------------------- */
   /// [LogoutUser] - Valid for any authentication
   Future<void> logout() async {
     try {
+      await GoogleSignIn().signOut();
       await FirebaseAuth.instance.signOut();
       Get.offAll(() => const LoginScreen());
     } on FirebaseAuthException catch (e) {

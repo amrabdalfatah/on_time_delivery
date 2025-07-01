@@ -8,13 +8,23 @@ import 'package:on_time_delivery/data/repositories/authentication/authentication
 import 'firebase_options.dart';
 import 'app.dart';
 
+/// Entry point of Flutter app
 Future<void> main() async {
+  /// Widgets Binding
   final WidgetsBinding widgetsBinding =
       WidgetsFlutterBinding.ensureInitialized();
+
+  /// GetX Local Storage
   await GetStorage.init();
+
+  /// Await splash until other items load
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  /// Initialize Firebase and Authentication Repository
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   ).then((FirebaseApp value) => Get.put(AuthenticationRepository()));
+
+  /// Start the Flutter app
   runApp(const MyApp());
 }
