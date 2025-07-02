@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
+import 'widgets/change_name.dart';
 import 'widgets/profile_menu.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -13,11 +16,9 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = UserController.instance;
     return Scaffold(
-      appBar: OAppBar(
-        showBackArrow: true,
-        title: Text('Profile'),
-      ),
+      appBar: OAppBar(showBackArrow: true, title: Text('Profile')),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(OSizes.defaultSpace),
@@ -49,12 +50,14 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwItems),
               ProfileMenu(
                 title: 'Name',
-                value: 'Amr Abdalfatah',
-                onPressed: () {},
+                value: controller.user.value.fullName,
+                onPressed: () {
+                  Get.to(() => ChangeName());
+                },
               ),
               ProfileMenu(
                 title: 'Username',
-                value: 'amr_abdalfatah',
+                value: controller.user.value.username,
                 onPressed: () {},
               ),
               const SizedBox(height: OSizes.spaceBtwItems),
@@ -67,25 +70,21 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwItems),
               ProfileMenu(
                 title: 'User ID',
-                value: '45689',
+                value: controller.user.value.id,
                 icon: Iconsax.copy,
                 onPressed: () {},
               ),
               ProfileMenu(
                 title: 'E-mail',
-                value: 'amr@gmail.com',
+                value: controller.user.value.email,
                 onPressed: () {},
               ),
               ProfileMenu(
                 title: 'Phone Number',
-                value: '+201016716496',
+                value: controller.user.value.phoneNumber,
                 onPressed: () {},
               ),
-              ProfileMenu(
-                title: 'Gender',
-                value: 'Male',
-                onPressed: () {},
-              ),
+              ProfileMenu(title: 'Gender', value: 'Male', onPressed: () {}),
               ProfileMenu(
                 title: 'Date of Birth',
                 value: '15 Feb, 1994',
@@ -95,7 +94,7 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwItems),
               Center(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () => controller.deleteAccountWarningPopup(),
                   child: const Text(
                     'Close Account',
                     style: TextStyle(color: Colors.red),

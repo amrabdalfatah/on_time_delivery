@@ -6,12 +6,14 @@ import 'package:on_time_delivery/common/widgets/custom_shapes/containers/primary
 import 'package:on_time_delivery/common/widgets/list_tiles/settings_menu_tile.dart';
 import 'package:on_time_delivery/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
 import 'package:on_time_delivery/features/personalization/screens/address/address.dart';
 import 'package:on_time_delivery/features/personalization/screens/profile/profile.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';
 import 'package:on_time_delivery/features/shop/screens/order/order.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
+import 'package:on_time_delivery/utils/popups/loaders.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -28,16 +30,13 @@ class SettingsScreen extends StatelessWidget {
                   OAppBar(
                     title: Text(
                       'Account',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium!
-                          .apply(color: OColors.white),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.headlineMedium!.apply(color: OColors.white),
                     ),
                   ),
                   UserProfileTile(
-                    onPressed: () => Get.to(
-                      () => const ProfileScreen(),
-                    ),
+                    onPressed: () => Get.to(() => const ProfileScreen()),
                   ),
                   const SizedBox(height: OSizes.spaceBtwSections),
                 ],
@@ -131,7 +130,16 @@ class SettingsScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: () {},
+                      onPressed: () async {
+                        try {
+                          await AuthenticationRepository.instance.logout();
+                        } catch (e) {
+                          OLoaders.errorSnackBar(
+                            title: 'Oh Snap!',
+                            message: e.toString(),
+                          );
+                        }
+                      },
                       child: const Text('Logout'),
                     ),
                   ),

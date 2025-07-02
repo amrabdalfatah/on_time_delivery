@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
 import '../../../features/personalization/models/user_model.dart';
 import '../../../utils/exceptions/firebase_exceptions.dart';
 import '../../../utils/exceptions/format_exceptions.dart';
@@ -26,4 +27,80 @@ class UserRepository extends GetxController {
       throw 'Something went wrong. Please try again.';
     }
   }
+
+  /// Function to fetch user details based on user ID
+  Future<UserModel> fetchUserDetails() async {
+    try {
+      final documentSnapshot = await _db
+          .collection('Users')
+          .doc(AuthenticationRepository.instance.authUser?.uid)
+          .get();
+      if (documentSnapshot.exists) {
+        return UserModel.fromSnapshot(documentSnapshot);
+      } else {
+        return UserModel.empty();
+      }
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
+  /// Function to update user data in firestore
+  Future<void> updateUserDetails(UserModel updatedUser) async {
+    try {
+      await _db
+          .collection('Users')
+          .doc(updatedUser.id)
+          .update(updatedUser.toJson());
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
+  /// Update any field in specific users collection
+  Future<void> updateSingleField(Map<String, dynamic> json) async {
+    try {
+      await _db
+          .collection('Users')
+          .doc(AuthenticationRepository.instance.authUser?.uid)
+          .update(json);
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
+  /// Function to remove user data from firestore
+  Future<void> removeUserRecord(String userId) async {
+    try {
+      await _db.collection('Users').doc(userId).delete();
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
+    }
+  }
+
+  /// upload any images
 }
