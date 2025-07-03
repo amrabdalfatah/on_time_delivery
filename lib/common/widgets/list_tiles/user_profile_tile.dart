@@ -15,10 +15,11 @@ class UserProfileTile extends StatelessWidget {
     final controller = UserController.instance;
     return ListTile(
       leading: CircularImage(
-        image: OImages.appLogoPng,
+        image: controller.user.value.profilePicture,
         width: 50,
         height: 50,
         padding: 0,
+        isNetworkImage: controller.user.value.profilePicture.isNotEmpty,
       ),
       title: Text(
         controller.user.value.fullName,

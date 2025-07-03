@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
 import 'package:on_time_delivery/data/repositories/user/user_repository.dart';
 import 'package:on_time_delivery/features/authentication/screens/login/login.dart';
@@ -19,6 +20,7 @@ class UserController extends GetxController {
   Rx<UserModel> user = UserModel.empty().obs;
 
   final hidePassword = false.obs;
+  final imageUploading = false.obs;
   final verifyEmail = TextEditingController();
   final verifyPassword = TextEditingController();
   final userRepository = Get.put(UserRepository());
@@ -46,28 +48,34 @@ class UserController extends GetxController {
   /// Save user Record from any registeration provider
   Future<void> saveUserRecord(UserCredential? userCredential) async {
     try {
-      if (userCredential != null) {
-        // Convert Name to first and last name
-        final nameParts = UserModel.nameParts(
-          userCredential.user!.displayName ?? '',
-        );
-        final username = UserModel.generateUsername(
-          userCredential.user!.displayName ?? '',
-        );
+      await fetchUserRecord();
 
-        // Map data to UserModel
-        final newUser = UserModel(
-          id: userCredential.user!.uid,
-          firstName: nameParts[0],
-          lastName: nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '',
-          username: username,
-          email: userCredential.user!.email ?? '',
-          phoneNumber: userCredential.user!.phoneNumber ?? '',
-          profilePicture: userCredential.user!.photoURL ?? '',
-        );
+      if (user.value.id.isEmpty) {
+        if (userCredential != null) {
+          // Convert Name to first and last name
+          final nameParts = UserModel.nameParts(
+            userCredential.user!.displayName ?? '',
+          );
+          final username = UserModel.generateUsername(
+            userCredential.user!.displayName ?? '',
+          );
 
-        // Save user data
-        await userRepository.saveUserRecord(newUser);
+          // Map data to UserModel
+          final newUser = UserModel(
+            id: userCredential.user!.uid,
+            firstName: nameParts[0],
+            lastName: nameParts.length > 1
+                ? nameParts.sublist(1).join(' ')
+                : '',
+            username: username,
+            email: userCredential.user!.email ?? '',
+            phoneNumber: userCredential.user!.phoneNumber ?? '',
+            profilePicture: userCredential.user!.photoURL ?? '',
+          );
+
+          // Save user data
+          await userRepository.saveUserRecord(newUser);
+        }
       }
     } catch (e) {
       OLoaders.warningSnackBar(
@@ -157,6 +165,42 @@ class UserController extends GetxController {
     } catch (e) {
       FullScreenLoader.stopLoading();
       OLoaders.warningSnackBar(title: 'Oh Snap!', message: e.toString());
+    }
+  }
+
+  Future<void> uploadUserProfilePicture() async {
+    try {
+      final image = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 70,
+        maxHeight: 512,
+        maxWidth: 512,
+      );
+      if (image != null) {
+        imageUploading.value = true;
+        // upload image
+        final imageUrl = await userRepository.uploadImage(
+          'Users/Images/Profile/',
+          image,
+        );
+        // update user image record
+        Map<String, dynamic> json = {'ProfilePicture': imageUrl};
+        await userRepository.updateSingleField(json);
+
+        user.value.profilePicture = imageUrl;
+        user.refresh();
+        OLoaders.successSnackBar(
+          title: 'Congratulations',
+          message: 'Your Profile Image has been updated.',
+        );
+      }
+    } catch (e) {
+      OLoaders.errorSnackBar(
+        title: 'Oh Snap!',
+        message: 'Something went wrong: $e',
+      );
+    } finally {
+      imageUploading.value = false;
     }
   }
 }
