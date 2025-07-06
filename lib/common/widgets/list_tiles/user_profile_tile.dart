@@ -3,7 +3,6 @@ import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
-import 'package:on_time_delivery/utils/constants/image_strings.dart';
 
 class UserProfileTile extends StatelessWidget {
   const UserProfileTile({super.key, required this.onPressed});

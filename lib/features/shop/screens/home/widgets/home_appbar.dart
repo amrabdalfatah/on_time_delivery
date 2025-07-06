@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
-import 'package:on_time_delivery/common/widgets/loaders/shimmer.dart';
+import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
 import 'package:on_time_delivery/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';

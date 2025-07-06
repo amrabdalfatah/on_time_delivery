@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:on_time_delivery/common/widgets/loaders/shimmer.dart';
+import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';

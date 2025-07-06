@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
-import 'package:on_time_delivery/common/widgets/loaders/shimmer.dart';
+import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
 import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';

@@ -7,6 +7,7 @@ import 'package:on_time_delivery/common/widgets/custom_shapes/containers/search_
 import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
 import 'package:on_time_delivery/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/features/shop/controllers/category_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/brand/all_brands.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';
 import 'package:on_time_delivery/features/shop/screens/store/widgets/category_tab.dart';
@@ -19,8 +20,9 @@ class StoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final categories = CategoryController.instance.featuredCategories;
     return DefaultTabController(
-      length: 5,
+      length: categories.length,
       child: Scaffold(
         appBar: OAppBar(
           title: Text(
@@ -78,25 +80,17 @@ class StoreScreen extends StatelessWidget {
                   ),
                 ),
                 bottom: Tabbar(
-                  tabs: [
-                    Tab(child: Text('Sports')),
-                    Tab(child: Text('Furniture')),
-                    Tab(child: Text('Electornics')),
-                    Tab(child: Text('Clothes')),
-                    Tab(child: Text('Cosmetics')),
-                  ],
+                  tabs: categories
+                      .map((category) => Tab(child: Text(category.name)))
+                      .toList(),
                 ),
               ),
             ];
           },
           body: TabBarView(
-            children: [
-              CategoryTab(),
-              CategoryTab(),
-              CategoryTab(),
-              CategoryTab(),
-              CategoryTab(),
-            ],
+            children: categories
+                .map((category) => CategoryTab(category: category))
+                .toList(),
           ),
         ),
       ),
