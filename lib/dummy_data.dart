@@ -1,7 +1,47 @@
 import 'package:on_time_delivery/features/shop/models/category_model.dart';
+import 'package:on_time_delivery/routes/routes.dart';
+import 'package:on_time_delivery/utils/constants/image_strings.dart';
+
+import 'features/shop/models/banner_model.dart';
 
 class DummyData {
-  // static final List<BannerModel> banners = [];
+  static final List<BannerModel> banners = [
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.order,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.cart,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.favorites,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.search,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.settings,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.userAddress,
+      active: true,
+    ),
+    BannerModel(
+      imageUrl: OImages.appLogoPng,
+      targetScreen: ORoutes.checkout,
+      active: true,
+    ),
+  ];
   // static final CartModel cart = CartModel();
   // static final List<OrderModel> orders = [];
   static final List<CategoryModel> categories = [

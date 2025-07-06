@@ -24,19 +24,19 @@ class CategoryController extends GetxController {
       // show loader while loading categories
       isLoading.value = true;
       // fetch categories from data source
-      await _categoryRepository.uploadDummyData(DummyData.categories);
+      // await _categoryRepository.uploadDummyData(DummyData.categories);
       final categories = await _categoryRepository.getAllCategories();
       // update the categories list
-      allCategories.value = [];
+      // allCategories.value = [];
       allCategories.assignAll(categories);
       // filter featured categories
-      featuredCategories.value = [];
+      // featuredCategories.value = [];
       featuredCategories.assignAll(
         categories
             .where(
               (category) => category.isFeatured && category.parentId.isEmpty,
             )
-            .take(8)
+            .take(3)
             .toList(),
       );
     } catch (e) {

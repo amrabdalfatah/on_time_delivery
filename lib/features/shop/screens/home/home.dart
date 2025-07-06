@@ -22,6 +22,7 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            /// Header
             const PrimaryHeaderContainer(
               child: Column(
                 children: [
@@ -52,12 +53,17 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
+
+            /// Body
             Padding(
               padding: const EdgeInsets.all(OSizes.defaultSpace),
               child: Column(
                 children: [
-                  PromoSlider(banners: [OImages.appLogo, OImages.appLogoPng]),
+                  /// Promo Slider
+                  PromoSlider(),
                   const SizedBox(height: OSizes.spaceBtwSections),
+
+                  /// Heading
                   SectionHeading(
                     text: 'Popular Products',
                     buttonClicked: () {
@@ -65,6 +71,8 @@ class HomeScreen extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: OSizes.spaceBtwItems),
+
+                  /// Popular Products
                   GridLayout(
                     itemCount: 4,
                     itemBuilder: (_, index) => ProductCardVertical(),
