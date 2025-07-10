@@ -5,6 +5,7 @@ import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/icons/circular_icon.dart';
 import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
 import 'package:on_time_delivery/common/widgets/products/product_cards/product_card_vertical.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/features/shop/screens/home/home.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
@@ -23,7 +24,7 @@ class FavoriteScreen extends StatelessWidget {
           CircularIcon(
             icon: Iconsax.add,
             onPressed: () => Get.to(const HomeScreen()),
-          )
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -33,7 +34,8 @@ class FavoriteScreen extends StatelessWidget {
             children: [
               GridLayout(
                 itemCount: 6,
-                itemBuilder: (_, index) => const ProductCardVertical(),
+                itemBuilder: (_, index) =>
+                    ProductCardVertical(product: ProductModel.empty()),
               ),
             ],
           ),

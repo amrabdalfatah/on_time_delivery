@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/widgets/bottom_add_to_cart_widget.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/widgets/product_detail_image_slider.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/widgets/product_meta_data.dart';
@@ -12,7 +13,9 @@ import 'package:readmore/readmore.dart';
 import 'widgets/rating_share_widget.dart';
 
 class ProductDetailScreen extends StatelessWidget {
-  const ProductDetailScreen({super.key});
+  const ProductDetailScreen({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +48,7 @@ class ProductDetailScreen extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {},
-                      child: const Text(
-                        'Checkout',
-                      ),
+                      child: const Text('Checkout'),
                     ),
                   ),
                   const SizedBox(height: OSizes.spaceBtwSections),
@@ -89,10 +90,7 @@ class ProductDetailScreen extends StatelessWidget {
                         onPressed: () {
                           Get.to(() => const ProductReviewsScreen());
                         },
-                        icon: const Icon(
-                          Iconsax.arrow_right_3,
-                          size: 18,
-                        ),
+                        icon: const Icon(Iconsax.arrow_right_3, size: 18),
                       ),
                     ],
                   ),
