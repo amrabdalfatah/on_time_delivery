@@ -25,7 +25,7 @@ class ProductDetailScreen extends StatelessWidget {
         child: Column(
           children: [
             /// Product Image Slider
-            ProductImageSlider(),
+            ProductImageSlider(product: product),
 
             /// Product Details
             Padding(
@@ -40,7 +40,7 @@ class ProductDetailScreen extends StatelessWidget {
                   RatingAndShare(),
 
                   /// Price, Title, Stack & Brand
-                  ProductMetaData(),
+                  ProductMetaData(product: product),
                   const SizedBox(height: OSizes.spaceBtwSections),
 
                   /// Checkout Button
@@ -60,7 +60,7 @@ class ProductDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: OSizes.spaceBtwItems),
                   ReadMoreText(
-                    'This is a product description for blue nike sleeve less vest. There are more things that can be added but i am not free today, i am very busy. if you can added it i will be happy. after all of that it will be come from backend',
+                    product.description ?? '',
                     trimLines: 2,
                     trimMode: TrimMode.Line,
                     trimCollapsedText: '  Show more',

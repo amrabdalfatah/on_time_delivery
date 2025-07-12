@@ -8,11 +8,10 @@ import 'package:on_time_delivery/common/widgets/images/rounded_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_price_text.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
-import 'package:on_time_delivery/features/shop/controllers/product_controller.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/product_detail.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
-import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 

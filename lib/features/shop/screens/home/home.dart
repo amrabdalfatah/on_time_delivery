@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/primary_header_container.dart';
@@ -6,7 +7,7 @@ import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
 import 'package:on_time_delivery/common/widgets/products/product_cards/product_card_vertical.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/vertical_product_shimmer.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
-import 'package:on_time_delivery/features/shop/controllers/product_controller.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/all_products/all_products.dart';
 import 'package:on_time_delivery/features/shop/screens/home/widgets/home_appbar.dart';
 import 'package:on_time_delivery/features/shop/screens/home/widgets/home_categories.dart';
@@ -70,7 +71,12 @@ class HomeScreen extends StatelessWidget {
                   SectionHeading(
                     text: 'Popular Products',
                     buttonClicked: () {
-                      Get.to(() => AllProductsScreen());
+                      Get.to(
+                        () => AllProductsScreen(
+                          title: 'Popular Products',
+                          futureMethod: controller.fetchAllFeaturedProducts(),
+                        ),
+                      );
                     },
                   ),
                   const SizedBox(height: OSizes.spaceBtwItems),

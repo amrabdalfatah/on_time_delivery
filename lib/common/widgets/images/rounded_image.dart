@@ -1,5 +1,6 @@
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class RoundedImage extends StatelessWidget {
@@ -46,12 +47,18 @@ class RoundedImage extends StatelessWidget {
           borderRadius: applyImageRadius
               ? BorderRadius.circular(borderRadius)
               : BorderRadius.zero,
-          child: Image(
-            image: isNetworkImage
-                ? NetworkImage(imageUrl)
-                : AssetImage(imageUrl) as ImageProvider,
-            fit: fit,
-          ),
+          child: isNetworkImage
+              ? CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  fit: fit,
+                  progressIndicatorBuilder: (context, url, downloadProgress) =>
+                      ShimmerEffect(
+                        width: width ?? double.infinity,
+                        height: height ?? 158,
+                      ),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                )
+              : Image(fit: fit, image: AssetImage(imageUrl)),
         ),
       ),
     );

@@ -4,6 +4,8 @@ import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_price_text.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
@@ -11,10 +13,17 @@ import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductMetaData extends StatelessWidget {
-  const ProductMetaData({super.key});
+  const ProductMetaData({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
+    final controller = ProductController.instance;
+    final salePercentage = controller.calculateSalePercentage(
+      product.price,
+      product.salePrice,
+    );
     final dark = OHelperFunctions.isDarkMode(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,24 +39,26 @@ class ProductMetaData extends StatelessWidget {
                 vertical: OSizes.xs,
               ),
               child: Text(
-                '25%',
-                style: Theme.of(context).textTheme.labelLarge!.apply(
-                      color: OColors.black,
-                    ),
+                '$salePercentage%',
+                style: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.apply(color: OColors.black),
               ),
             ),
             const SizedBox(width: OSizes.spaceBtwItems),
 
             /// Price
-            Text(
-              '\$250',
-              style: Theme.of(context).textTheme.titleSmall!.apply(
-                    decoration: TextDecoration.lineThrough,
-                  ),
-            ),
-            const SizedBox(width: OSizes.spaceBtwItems),
-            const ProductPriceText(
-              price: '175',
+            if (product.salePrice > 0)
+              Text(
+                '\$${product.price}',
+                style: Theme.of(context).textTheme.titleSmall!.apply(
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
+            if (product.salePrice > 0)
+              const SizedBox(width: OSizes.spaceBtwItems),
+            ProductPriceText(
+              price: controller.getProductPrice(product),
               isLarge: true,
             ),
           ],
@@ -55,7 +66,7 @@ class ProductMetaData extends StatelessWidget {
         const SizedBox(height: OSizes.spaceBtwItems / 1.5),
 
         /// Title
-        const ProductTitleText(title: 'Green Nike Sports Shirt'),
+        ProductTitleText(title: product.title),
         const SizedBox(height: OSizes.spaceBtwItems / 1.5),
 
         /// Stack Status
@@ -64,7 +75,7 @@ class ProductMetaData extends StatelessWidget {
             const ProductTitleText(title: 'Status:'),
             const SizedBox(width: OSizes.spaceBtwItems),
             Text(
-              'In Stock',
+              controller.getProductStockStatus(product.stock),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
@@ -75,14 +86,16 @@ class ProductMetaData extends StatelessWidget {
         Row(
           children: [
             CircularImage(
-              image: OImages.appLogoPng,
+              image: product.brand != null
+                  ? product.brand!.image
+                  : OImages.appLogoPng,
               width: 32,
               height: 32,
               overlayColor: dark ? OColors.white : OColors.black,
             ),
             const SizedBox(width: OSizes.spaceBtwItems / 2),
-            const BrandTitleWithVerifiedIcon(
-              title: 'Nike',
+            BrandTitleWithVerifiedIcon(
+              title: product.brand != null ? product.brand!.name : '',
               brandTextSize: TextSizes.medium,
             ),
           ],

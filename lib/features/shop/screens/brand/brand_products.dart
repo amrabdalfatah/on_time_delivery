@@ -20,7 +20,7 @@ class BrandProducts extends StatelessWidget {
               BrandCard(showBorder: true),
               SizedBox(height: OSizes.spaceBtwSections),
 
-              SortableProducts(),
+              SortableProducts(products: []),
             ],
           ),
         ),
