@@ -57,23 +57,26 @@ class ProductCardVertical extends StatelessWidget {
                   ),
 
                   /// Sale Tag
-                  Positioned(
-                    top: 12,
-                    child: RoundedContainer(
-                      radius: OSizes.sm,
-                      backgroundColor: OColors.secondary.withValues(alpha: 0.8),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: OSizes.sm,
-                        vertical: OSizes.xs,
-                      ),
-                      child: Text(
-                        '$salePercentage%',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge!.apply(color: OColors.black),
+                  if (salePercentage != null)
+                    Positioned(
+                      top: 12,
+                      child: RoundedContainer(
+                        radius: OSizes.sm,
+                        backgroundColor: OColors.secondary.withValues(
+                          alpha: 0.8,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: OSizes.sm,
+                          vertical: OSizes.xs,
+                        ),
+                        child: Text(
+                          '$salePercentage%',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.labelLarge!.apply(color: OColors.black),
+                        ),
                       ),
                     ),
-                  ),
                   Positioned(
                     top: 0,
                     right: 0,

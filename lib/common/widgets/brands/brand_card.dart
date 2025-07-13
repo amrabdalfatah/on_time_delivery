@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
+import 'package:on_time_delivery/features/shop/models/brand_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
@@ -13,11 +13,13 @@ class BrandCard extends StatelessWidget {
   const BrandCard({
     super.key,
     required this.showBorder,
+    required this.brand,
     this.onTap,
   });
 
   final bool showBorder;
   final void Function()? onTap;
+  final BrandModel brand;
 
   @override
   Widget build(BuildContext context) {
@@ -33,28 +35,24 @@ class BrandCard extends StatelessWidget {
           children: [
             Flexible(
               child: CircularImage(
-                isNetworkImage: false,
-                image: OImages.appLogoPng,
+                isNetworkImage: true,
+                image: brand.image,
                 backgroundColor: Colors.transparent,
-                overlayColor: dark
-                    ? OColors.white
-                    : OColors.black,
+                overlayColor: dark ? OColors.white : OColors.black,
               ),
             ),
-            const SizedBox(
-              width: OSizes.spaceBtwItems / 2,
-            ),
+            const SizedBox(width: OSizes.spaceBtwItems / 2),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const BrandTitleWithVerifiedIcon(
-                    title: 'Nike',
+                  BrandTitleWithVerifiedIcon(
+                    title: brand.name,
                     brandTextSize: TextSizes.large,
                   ),
                   Text(
-                    '256 Products',
+                    '${brand.productsCount ?? 0} Products',
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium,
                   ),

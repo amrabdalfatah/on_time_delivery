@@ -34,7 +34,7 @@ class BrandModel {
       id: data['Id'] ?? '',
       image: data['Image'] ?? '',
       name: data['Name'] ?? '',
-      productsCount: data['ProductsCount'] ?? 0,
+      productsCount: int.parse((data['ProductsCount'] ?? 0).toString()),
       isFeatured: data['IsFeatured'] ?? false,
     );
   }
@@ -45,7 +45,7 @@ class BrandModel {
     if (document.data() != null) {
       final data = document.data()!;
       return BrandModel(
-        id: data['Id'] ?? '',
+        id: document.id,
         image: data['Image'] ?? '',
         name: data['Name'] ?? '',
         productsCount: data['ProductsCount'] ?? 0,
