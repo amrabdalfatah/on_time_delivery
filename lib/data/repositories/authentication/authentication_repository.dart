@@ -10,6 +10,7 @@ import 'package:on_time_delivery/features/authentication/screens/login/login.dar
 import 'package:on_time_delivery/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:on_time_delivery/features/authentication/screens/signup/verify_email.dart';
 import 'package:on_time_delivery/navigation_menu.dart';
+import 'package:on_time_delivery/utils/local_storage/storage_utility.dart';
 import '../../../utils/exceptions/firebase_auth_exceptions.dart';
 import '../../../utils/exceptions/firebase_exceptions.dart';
 import '../../../utils/exceptions/format_exceptions.dart';
@@ -39,6 +40,8 @@ class AuthenticationRepository extends GetxController {
     final user = _auth.currentUser;
     if (user != null) {
       if (user.emailVerified) {
+        // initialize user specific storage
+        await OLocalStorage.init(user.uid);
         Get.offAll(() => const NavigationMenu());
       } else {
         Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));

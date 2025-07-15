@@ -28,7 +28,7 @@ class BrandProducts extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwSections),
 
               FutureBuilder(
-                future: controller.getBrandProducts(brand.id),
+                future: controller.getBrandProducts(brandId: brand.id),
                 builder: (context, snapshot) {
                   const loader = VerticalProductShimmer();
                   final widget = CloudHelperFunctions.checkMultiRecordState(

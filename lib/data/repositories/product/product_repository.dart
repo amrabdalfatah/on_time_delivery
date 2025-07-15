@@ -63,6 +63,24 @@ class ProductRepository extends GetxController {
     }
   }
 
+  Future<List<ProductModel>> getFavoriteProducts(List<String> proIds) async {
+    try {
+      final snapshot = await _db
+          .collection('Products')
+          .where(FieldPath.documentId, whereIn: proIds)
+          .get();
+      return snapshot.docs
+          .map((query) => ProductModel.fromSnapshot(query))
+          .toList();
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again';
+    }
+  }
+
   Future<List<ProductModel>> getProductsForBrand({
     required String brandId,
     int limit = -1,
@@ -79,6 +97,41 @@ class ProductRepository extends GetxController {
                 .limit(limit)
                 .get();
       final products = querySnapshot.docs
+          .map((doc) => ProductModel.fromSnapshot(doc))
+          .toList();
+      return products;
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again';
+    }
+  }
+
+  Future<List<ProductModel>> getProductsForCategory({
+    required String categoryId,
+    int limit = 4,
+  }) async {
+    try {
+      QuerySnapshot productCategoryQuery = limit == -1
+          ? await _db
+                .collection('ProductCategory')
+                .where('categoryId', isEqualTo: categoryId)
+                .get()
+          : await _db
+                .collection('ProductCategory')
+                .where('categoryId', isEqualTo: categoryId)
+                .limit(limit)
+                .get();
+      List<String> productIds = productCategoryQuery.docs
+          .map((doc) => doc['productId'] as String)
+          .toList();
+      final productsQuery = await _db
+          .collection('Products')
+          .where(FieldPath.documentId, whereIn: productIds)
+          .get();
+      List<ProductModel> products = productsQuery.docs
           .map((doc) => ProductModel.fromSnapshot(doc))
           .toList();
       return products;

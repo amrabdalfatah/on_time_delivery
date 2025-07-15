@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:on_time_delivery/data/repositories/categories/category_repository.dart';
-import 'package:on_time_delivery/dummy_data.dart';
+import 'package:on_time_delivery/data/repositories/product/product_repository.dart';
 import 'package:on_time_delivery/features/shop/models/category_model.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
 
 class CategoryController extends GetxController {
@@ -36,7 +37,6 @@ class CategoryController extends GetxController {
             .where(
               (category) => category.isFeatured && category.parentId.isEmpty,
             )
-            .take(3)
             .toList(),
       );
     } catch (e) {
@@ -49,4 +49,14 @@ class CategoryController extends GetxController {
 
   /// Load selected category data
   /// get category or sub category products
+  Future<List<ProductModel>> getCategoryProducts({
+    required String categoryId,
+    int limit = 4,
+  }) async {
+    final products = await ProductRepository.instance.getProductsForCategory(
+      categoryId: categoryId,
+      limit: limit,
+    );
+    return products;
+  }
 }

@@ -5,6 +5,7 @@ import 'package:on_time_delivery/common/styles/shadows.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:on_time_delivery/common/widgets/icons/circular_icon.dart';
 import 'package:on_time_delivery/common/widgets/images/rounded_image.dart';
+import 'package:on_time_delivery/common/widgets/products/favorite_icon/favorite_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_price_text.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
@@ -80,10 +81,7 @@ class ProductCardVertical extends StatelessWidget {
                   Positioned(
                     top: 0,
                     right: 0,
-                    child: CircularIcon(
-                      icon: Iconsax.heart5,
-                      color: Colors.red,
-                    ),
+                    child: FavoriteIcon(productId: product.id),
                   ),
                 ],
               ),

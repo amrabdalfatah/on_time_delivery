@@ -32,4 +32,32 @@ class BrandRepository extends GetxController {
   }
 
   /// Get Brands for Category
+  Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
+    try {
+      QuerySnapshot brandCategoryQuery = await _db
+          .collection('BrandCategory')
+          .where('categoryId', isEqualTo: categoryId)
+          .get();
+      List<String> brandIds = brandCategoryQuery.docs
+          .map((doc) => doc['brandId'] as String)
+          .toList();
+      final brandsQuery = await _db
+          .collection('Brands')
+          .where(FieldPath.documentId, whereIn: brandIds)
+          .limit(2)
+          .get();
+      List<BrandModel> brands = brandsQuery.docs
+          .map((doc) => BrandModel.fromSnapshot(doc))
+          .toList();
+      return brands;
+    } on FirebaseException catch (e) {
+      throw OFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw OFormatException();
+    } on PlatformException catch (e) {
+      throw OPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again';
+    }
+  }
 }
