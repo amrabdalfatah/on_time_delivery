@@ -20,6 +20,8 @@ class ProductController extends GetxController {
     try {
       isLoading.value = true;
       final products = await productRepository.getFeaturedProducts();
+      print('///////////////////');
+      print(products.length);
       featuredProducts.assignAll(products);
     } catch (e) {
       OLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
@@ -44,8 +46,8 @@ class ProductController extends GetxController {
   }
 
   String? calculateSalePercentage(double originalPrice, double? salePrice) {
-    if (salePrice == null || salePrice <= 0.0) return null;
-    if (originalPrice <= 0.0) return null;
+    if (salePrice == null || salePrice <= 0) return null;
+    if (originalPrice <= 0) return null;
 
     double percentage = ((originalPrice - salePrice) / originalPrice) * 100;
     return percentage.toStringAsFixed(0);

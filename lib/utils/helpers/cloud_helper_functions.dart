@@ -35,7 +35,7 @@ class CloudHelperFunctions {
       return const Center(child: Text('No Data Found'));
     }
 
-    if (!snapshot.hasError) {
+    if (snapshot.hasError) {
       if (error != null) return error;
       return const Center(child: Text('Something went wrong.'));
     }

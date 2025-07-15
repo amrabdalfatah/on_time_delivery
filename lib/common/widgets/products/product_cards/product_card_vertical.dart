@@ -71,7 +71,7 @@ class ProductCardVertical extends StatelessWidget {
                           vertical: OSizes.xs,
                         ),
                         child: Text(
-                          '$salePercentage%',
+                          '$salePercentage %',
                           style: Theme.of(
                             context,
                           ).textTheme.labelLarge!.apply(color: OColors.black),

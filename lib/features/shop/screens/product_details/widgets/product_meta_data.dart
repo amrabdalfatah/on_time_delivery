@@ -31,21 +31,23 @@ class ProductMetaData extends StatelessWidget {
         /// Price and Sale Price
         Row(
           children: [
-            RoundedContainer(
-              radius: OSizes.sm,
-              backgroundColor: OColors.secondary.withValues(alpha: 0.8),
-              padding: const EdgeInsets.symmetric(
-                horizontal: OSizes.sm,
-                vertical: OSizes.xs,
+            if (salePercentage != null)
+              RoundedContainer(
+                radius: OSizes.sm,
+                backgroundColor: OColors.secondary.withValues(alpha: 0.8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: OSizes.sm,
+                  vertical: OSizes.xs,
+                ),
+                child: Text(
+                  '$salePercentage%',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge!.apply(color: OColors.black),
+                ),
               ),
-              child: Text(
-                '$salePercentage%',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge!.apply(color: OColors.black),
-              ),
-            ),
-            const SizedBox(width: OSizes.spaceBtwItems),
+            if (salePercentage != null)
+              const SizedBox(width: OSizes.spaceBtwItems),
 
             /// Price
             if (product.salePrice > 0)
@@ -91,7 +93,8 @@ class ProductMetaData extends StatelessWidget {
                   : OImages.appLogoPng,
               width: 32,
               height: 32,
-              overlayColor: dark ? OColors.white : OColors.black,
+              isNetworkImage: product.brand != null,
+              // overlayColor: dark ? OColors.white : OColors.black,
             ),
             const SizedBox(width: OSizes.spaceBtwItems / 2),
             BrandTitleWithVerifiedIcon(

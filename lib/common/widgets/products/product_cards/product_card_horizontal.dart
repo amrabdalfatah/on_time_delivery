@@ -7,16 +7,25 @@ import 'package:on_time_delivery/common/widgets/products/favorite_icon/favorite_
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_price_text.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductCardHorizontal extends StatelessWidget {
-  const ProductCardHorizontal({super.key});
+  const ProductCardHorizontal({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
+    final controller = ProductController.instance;
+    final salePercentage = controller.calculateSalePercentage(
+      product.price,
+      product.salePrice,
+    );
     final dark = OHelperFunctions.isDarkMode(context);
     return Container(
       width: 310,
@@ -39,31 +48,33 @@ class ProductCardHorizontal extends StatelessWidget {
                   height: 120,
                   width: 120,
                   child: RoundedImage(
-                    imageUrl: OImages.appLogoPng,
+                    imageUrl: product.thumbnail,
                     applyImageRadius: true,
+                    isNetworkImage: true,
                   ),
                 ),
-                Positioned(
-                  top: 12,
-                  child: RoundedContainer(
-                    radius: OSizes.sm,
-                    backgroundColor: OColors.secondary.withValues(alpha: 0.8),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: OSizes.sm,
-                      vertical: OSizes.xs,
-                    ),
-                    child: Text(
-                      '25%',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge!.apply(color: OColors.black),
+                if (salePercentage != null)
+                  Positioned(
+                    top: 12,
+                    child: RoundedContainer(
+                      radius: OSizes.sm,
+                      backgroundColor: OColors.secondary.withValues(alpha: 0.8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: OSizes.sm,
+                        vertical: OSizes.xs,
+                      ),
+                      child: Text(
+                        '$salePercentage %',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelLarge!.apply(color: OColors.black),
+                      ),
                     ),
                   ),
-                ),
                 Positioned(
                   top: 0,
                   right: 0,
-                  child: FavoriteIcon(productId: ''),
+                  child: FavoriteIcon(productId: product.id),
                 ),
               ],
             ),
@@ -75,16 +86,14 @@ class ProductCardHorizontal extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.only(top: OSizes.sm, left: OSizes.sm),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ProductTitleText(
-                        title: 'Green Nike Half Sleeves Shirt',
-                        smallSize: true,
-                      ),
+                      ProductTitleText(title: product.title, smallSize: true),
                       SizedBox(height: OSizes.spaceBtwItems / 2),
-                      BrandTitleWithVerifiedIcon(title: 'Nike'),
+                      BrandTitleWithVerifiedIcon(title: product.brand!.name),
                     ],
                   ),
                   Spacer(),
@@ -92,7 +101,31 @@ class ProductCardHorizontal extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       /// Pricing
-                      Flexible(child: ProductPriceText(price: '256.0')),
+                      Flexible(
+                        child: Row(
+                          children: [
+                            if (product.salePrice > 0)
+                              Padding(
+                                padding: const EdgeInsets.only(left: OSizes.sm),
+                                child: Text(
+                                  '\$ ${product.price}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium!
+                                      .apply(
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                ),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: OSizes.sm),
+                              child: ProductPriceText(
+                                price: controller.getProductPrice(product),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
 
                       /// Add to Cart
                       Container(

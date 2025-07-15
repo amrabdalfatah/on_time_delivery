@@ -37,7 +37,7 @@ class HomeCategories extends StatelessWidget {
               image: category.image,
               title: category.name,
               onTap: () {
-                Get.to(() => SubCategoriesScreen());
+                Get.to(() => SubCategoriesScreen(category: category));
               },
             );
           },

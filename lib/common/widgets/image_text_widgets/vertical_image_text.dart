@@ -36,9 +36,9 @@ class VerticalImageText extends StatelessWidget {
               padding: OSizes.sm * 1.4,
               isNetworkImage: isNetworkImage,
               backgroundColor: backgroundColor,
-              overlayColor: OHelperFunctions.isDarkMode(context)
-                  ? OColors.light
-                  : OColors.dark,
+              // overlayColor: OHelperFunctions.isDarkMode(context)
+              //     ? OColors.light
+              //     : OColors.dark,
             ),
             // Container(
             //   width: 56,

@@ -40,6 +40,7 @@ class AllProductsScreen extends StatelessWidget {
               if (widget != null) return widget;
 
               final products = snapshot.data!;
+
               return SortableProducts(products: products);
             },
           ),

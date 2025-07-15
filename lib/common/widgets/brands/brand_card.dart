@@ -38,7 +38,7 @@ class BrandCard extends StatelessWidget {
                 isNetworkImage: true,
                 image: brand.image,
                 backgroundColor: Colors.transparent,
-                overlayColor: dark ? OColors.white : OColors.black,
+                // overlayColor: dark ? OColors.white : OColors.black,
               ),
             ),
             const SizedBox(width: OSizes.spaceBtwItems / 2),
