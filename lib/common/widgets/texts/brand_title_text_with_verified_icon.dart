@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
@@ -37,12 +38,8 @@ class BrandTitleWithVerifiedIcon extends StatelessWidget {
             brandTextSize: brandTextSize,
           ),
         ),
-        const SizedBox(width: OSizes.xs),
-        Icon(
-          Iconsax.verify5,
-          color: iconColor,
-          size: OSizes.iconXs,
-        ),
+        SizedBox(width: Dimensions.width4),
+        Icon(Iconsax.verify5, color: iconColor, size: Dimensions.height15),
       ],
     );
   }

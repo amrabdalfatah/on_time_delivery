@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/device/device_utility.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
@@ -26,7 +27,10 @@ class OAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final dark = OHelperFunctions.isDarkMode(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: OSizes.md),
+      padding: EdgeInsets.symmetric(
+        // horizontal: OSizes.md,
+        horizontal: Dimensions.height15,
+      ),
       child: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: false,
@@ -39,11 +43,8 @@ class OAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               )
             : leadingIcon != null
-                ? IconButton(
-                    onPressed: leadingOnPressed,
-                    icon: Icon(leadingIcon),
-                  )
-                : null,
+            ? IconButton(onPressed: leadingOnPressed, icon: Icon(leadingIcon))
+            : null,
         title: title,
         actions: actions,
       ),

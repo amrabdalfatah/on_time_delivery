@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/common/widgets/success_screen/success_screen.dart';
 import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
@@ -30,7 +31,7 @@ class VerifyEmailScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(OSizes.defaultSpace),
+          padding: EdgeInsets.all(Dimensions.height20),
           child: Column(
             children: [
               // Image
@@ -38,7 +39,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 image: AssetImage(OImages.appLogoPng),
                 width: OHelperFunctions.screenWidth() * 0.6,
               ),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              SizedBox(height: Dimensions.height30),
 
               // Title and SubTitle
               Text(
@@ -46,19 +47,19 @@ class VerifyEmailScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               Text(
                 email ?? '',
                 style: Theme.of(context).textTheme.labelLarge,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               Text(
                 OTexts.confirmEmailSubTitle,
                 style: Theme.of(context).textTheme.labelMedium,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              SizedBox(height: Dimensions.height30),
 
               // Buttons
               SizedBox(
@@ -76,7 +77,7 @@ class VerifyEmailScreen extends StatelessWidget {
                   child: const Text(OTexts.oContinue),
                 ),
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               SizedBox(
                 width: double.infinity,
                 child: TextButton(

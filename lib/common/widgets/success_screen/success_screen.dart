@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:on_time_delivery/common/styles/spacing_styles.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 
@@ -28,7 +29,7 @@ class SuccessScreen extends StatelessWidget {
                 image,
                 width: MediaQuery.of(context).size.width * 0.6,
               ),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              SizedBox(height: Dimensions.height30),
 
               // Title and SubTitle
               Text(
@@ -36,13 +37,13 @@ class SuccessScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               Text(
                 subTitle,
                 style: Theme.of(context).textTheme.labelMedium,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              SizedBox(height: Dimensions.height30),
 
               // Button
               SizedBox(

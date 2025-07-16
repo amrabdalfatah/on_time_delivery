@@ -13,6 +13,7 @@ import 'package:on_time_delivery/features/shop/controllers/product/product_contr
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/product_detail.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
@@ -32,19 +33,19 @@ class ProductCardVertical extends StatelessWidget {
     return GestureDetector(
       onTap: () => Get.to(() => ProductDetailScreen(product: product)),
       child: Container(
-        width: 180,
+        width: Dimensions.height100 * 1.8,
         padding: const EdgeInsets.all(1),
         decoration: BoxDecoration(
           boxShadow: [OShadowStyle.verticalProductShadow],
-          borderRadius: BorderRadius.circular(OSizes.productImageRadius),
+          borderRadius: BorderRadius.circular(Dimensions.height15),
           color: dark ? OColors.darkerGrey : OColors.white,
         ),
         child: Column(
           children: [
             RoundedContainer(
-              height: 180,
-              width: 180,
-              padding: const EdgeInsets.all(OSizes.sm),
+              height: Dimensions.height100 * 1.8,
+              width: Dimensions.height100 * 1.8,
+              padding: EdgeInsets.all(Dimensions.width4 * 2),
               backgroundColor: dark ? OColors.dark : OColors.light,
               child: Stack(
                 children: [
@@ -62,13 +63,13 @@ class ProductCardVertical extends StatelessWidget {
                     Positioned(
                       top: 12,
                       child: RoundedContainer(
-                        radius: OSizes.sm,
+                        radius: Dimensions.width4 * 2,
                         backgroundColor: OColors.secondary.withValues(
                           alpha: 0.8,
                         ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: OSizes.sm,
-                          vertical: OSizes.xs,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Dimensions.width4 * 2,
+                          vertical: Dimensions.width4,
                         ),
                         child: Text(
                           '$salePercentage %',
@@ -86,14 +87,14 @@ class ProductCardVertical extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwItems / 2),
+            SizedBox(height: Dimensions.width4 * 2),
             Padding(
-              padding: const EdgeInsets.only(left: OSizes.sm),
+              padding: EdgeInsets.only(left: Dimensions.width4 * 2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ProductTitleText(title: product.title, smallSize: true),
-                  const SizedBox(height: OSizes.spaceBtwItems / 2),
+                  SizedBox(height: Dimensions.width4 * 2),
                   BrandTitleWithVerifiedIcon(title: product.brand!.name),
                 ],
               ),
@@ -110,7 +111,7 @@ class ProductCardVertical extends StatelessWidget {
                     children: [
                       if (product.salePrice > 0)
                         Padding(
-                          padding: const EdgeInsets.only(left: OSizes.sm),
+                          padding: EdgeInsets.only(left: Dimensions.width4 * 2),
                           child: Text(
                             '\$ ${product.price}',
                             style: Theme.of(context).textTheme.labelMedium!
@@ -118,7 +119,7 @@ class ProductCardVertical extends StatelessWidget {
                           ),
                         ),
                       Padding(
-                        padding: const EdgeInsets.only(left: OSizes.sm),
+                        padding: EdgeInsets.only(left: Dimensions.width4 * 2),
                         child: ProductPriceText(
                           price: controller.getProductPrice(product),
                         ),
@@ -127,16 +128,16 @@ class ProductCardVertical extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: OColors.dark,
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(OSizes.cardRadiusMd),
-                      bottomRight: Radius.circular(OSizes.productImageRadius),
+                      topLeft: Radius.circular(Dimensions.width4 * 3),
+                      bottomRight: Radius.circular(Dimensions.width4 * 4),
                     ),
                   ),
                   child: SizedBox(
-                    width: OSizes.iconLg * 1.2,
-                    height: OSizes.iconLg * 1.2,
+                    width: Dimensions.height30 * 1.2,
+                    height: Dimensions.height30 * 1.2,
                     child: Center(
                       child: const Icon(Iconsax.add, color: OColors.white),
                     ),

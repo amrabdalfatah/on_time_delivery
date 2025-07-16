@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class AddNewAddressScreen extends StatelessWidget {
@@ -15,7 +16,7 @@ class AddNewAddressScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(OSizes.defaultSpace),
+          padding: EdgeInsets.all(Dimensions.height20),
           child: Form(
             child: Column(
               children: [
@@ -25,14 +26,14 @@ class AddNewAddressScreen extends StatelessWidget {
                     labelText: 'Name',
                   ),
                 ),
-                const SizedBox(height: OSizes.spaceBtwInputFields),
+                SizedBox(height: Dimensions.height15),
                 TextFormField(
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Iconsax.mobile),
                     labelText: 'Phone Number',
                   ),
                 ),
-                const SizedBox(height: OSizes.spaceBtwInputFields),
+                SizedBox(height: Dimensions.height15),
                 Row(
                   children: [
                     Expanded(
@@ -43,7 +44,7 @@ class AddNewAddressScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: OSizes.spaceBtwInputFields),
+                    SizedBox(width: Dimensions.height15),
                     Expanded(
                       child: TextFormField(
                         decoration: const InputDecoration(
@@ -54,7 +55,7 @@ class AddNewAddressScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: OSizes.spaceBtwInputFields),
+                SizedBox(height: Dimensions.height15),
                 Row(
                   children: [
                     Expanded(
@@ -65,7 +66,7 @@ class AddNewAddressScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: OSizes.spaceBtwInputFields),
+                    SizedBox(width: Dimensions.height15),
                     Expanded(
                       child: TextFormField(
                         decoration: const InputDecoration(
@@ -76,14 +77,14 @@ class AddNewAddressScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: OSizes.spaceBtwInputFields),
+                SizedBox(height: Dimensions.height15),
                 TextFormField(
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Iconsax.global),
                     labelText: 'Country',
                   ),
                 ),
-                const SizedBox(height: OSizes.defaultSpace),
+                SizedBox(height: Dimensions.height20),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(

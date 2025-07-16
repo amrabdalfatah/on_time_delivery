@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class RoundedImage extends StatelessWidget {
@@ -16,7 +17,7 @@ class RoundedImage extends StatelessWidget {
     this.fit = BoxFit.contain,
     this.backgroundColor,
     this.isNetworkImage = false,
-    this.borderRadius = OSizes.md,
+    this.borderRadius,
   });
 
   final double? width, height;
@@ -28,7 +29,7 @@ class RoundedImage extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final bool isNetworkImage;
   final VoidCallback? onPressed;
-  final double borderRadius;
+  final double? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +42,13 @@ class RoundedImage extends StatelessWidget {
         decoration: BoxDecoration(
           border: border,
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? Dimensions.height15,
+          ),
         ),
         child: ClipRRect(
           borderRadius: applyImageRadius
-              ? BorderRadius.circular(borderRadius)
+              ? BorderRadius.circular(borderRadius ?? Dimensions.height15)
               : BorderRadius.zero,
           child: isNetworkImage
               ? CachedNetworkImage(
@@ -54,7 +57,7 @@ class RoundedImage extends StatelessWidget {
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
                       ShimmerEffect(
                         width: width ?? double.infinity,
-                        height: height ?? 158,
+                        height: height ?? Dimensions.height64,
                       ),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 )

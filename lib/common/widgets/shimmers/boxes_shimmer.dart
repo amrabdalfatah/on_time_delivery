@@ -1,21 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 class BoxesShimmer extends StatelessWidget {
   const BoxesShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
         Row(
           children: [
-            Expanded(child: ShimmerEffect(width: 150, height: 110)),
-            SizedBox(width: OSizes.spaceBtwItems),
-            Expanded(child: ShimmerEffect(width: 150, height: 110)),
-            SizedBox(width: OSizes.spaceBtwItems),
-            Expanded(child: ShimmerEffect(width: 150, height: 110)),
+            Expanded(
+              child: ShimmerEffect(
+                width: Dimensions.height100 * 1.5,
+                height: Dimensions.height100 * 1.1,
+              ),
+            ),
+            SizedBox(width: Dimensions.height15),
+            Expanded(
+              child: ShimmerEffect(
+                width: Dimensions.height100 * 1.5,
+                height: Dimensions.height100 * 1.1,
+              ),
+            ),
+            SizedBox(width: Dimensions.height15),
+            Expanded(
+              child: ShimmerEffect(
+                width: Dimensions.height100 * 1.5,
+                height: Dimensions.height100 * 1.1,
+              ),
+            ),
           ],
         ),
       ],

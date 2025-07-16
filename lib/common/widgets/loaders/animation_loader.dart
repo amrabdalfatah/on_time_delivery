@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 import '../../../utils/constants/colors.dart';
 import '../../../utils/constants/sizes.dart';
@@ -34,16 +35,16 @@ class AnimationLoaderWidget extends StatelessWidget {
           //   animation,
           //   width: MediaQuery.of(context).size.width * 0.8,
           // ),
-          const SizedBox(height: OSizes.defaultSpace),
+          SizedBox(height: Dimensions.height20),
           Text(
             text,
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: OSizes.defaultSpace),
+          SizedBox(height: Dimensions.height20),
           showAction
               ? SizedBox(
-                  width: 250,
+                  width: Dimensions.height100 * 2.5,
                   child: OutlinedButton(
                     onPressed: onActionPressed,
                     style: OutlinedButton.styleFrom(

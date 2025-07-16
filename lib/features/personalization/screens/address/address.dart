@@ -4,6 +4,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/features/personalization/screens/address/widgets/single_address.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 import 'add_new_address.dart';
@@ -28,7 +29,7 @@ class UserAddressScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(OSizes.defaultSpace),
+          padding: EdgeInsets.all(Dimensions.height20),
           child: Column(
             children: [
               SingleAddress(selectedAddress: true),

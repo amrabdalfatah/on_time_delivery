@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class SingleAddress extends StatelessWidget {
-  const SingleAddress({
-    super.key,
-    required this.selectedAddress,
-  });
+  const SingleAddress({super.key, required this.selectedAddress});
 
   final bool selectedAddress;
 
@@ -19,16 +17,16 @@ class SingleAddress extends StatelessWidget {
     return RoundedContainer(
       width: double.infinity,
       showBorder: true,
-      padding: const EdgeInsets.all(OSizes.md),
+      padding: EdgeInsets.all(Dimensions.height15),
       backgroundColor: selectedAddress
           ? OColors.primary.withValues(alpha: 0.5)
           : Colors.transparent,
       borderColor: selectedAddress
           ? Colors.transparent
           : dark
-              ? OColors.darkerGrey
-              : OColors.grey,
-      margin: const EdgeInsets.only(bottom: OSizes.spaceBtwItems),
+          ? OColors.darkerGrey
+          : OColors.grey,
+      margin: EdgeInsets.only(bottom: Dimensions.height15),
       child: Stack(
         children: [
           Positioned(
@@ -38,8 +36,8 @@ class SingleAddress extends StatelessWidget {
               selectedAddress ? Iconsax.tick_circle5 : null,
               color: selectedAddress
                   ? dark
-                      ? OColors.light
-                      : OColors.dark
+                        ? OColors.light
+                        : OColors.dark
                   : null,
             ),
           ),
@@ -52,13 +50,13 @@ class SingleAddress extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: OSizes.sm / 2),
+              SizedBox(height: Dimensions.width4),
               Text(
                 '+201016716496',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: OSizes.sm / 2),
+              SizedBox(height: Dimensions.width4),
               Text('2 Birket Elsabaa, Menofia, EG', softWrap: true),
             ],
           ),

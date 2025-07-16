@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/icons/circular_icon.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductQuantityWithAddRemove extends StatelessWidget {
-  const ProductQuantityWithAddRemove({
-    super.key,
-  });
+  const ProductQuantityWithAddRemove({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +16,9 @@ class ProductQuantityWithAddRemove extends StatelessWidget {
       children: [
         CircularIcon(
           icon: Iconsax.minus,
-          width: 32,
-          height: 32,
-          size: OSizes.md,
+          width: Dimensions.height30,
+          height: Dimensions.height30,
+          size: Dimensions.height15,
           color: OHelperFunctions.isDarkMode(context)
               ? OColors.white
               : OColors.black,
@@ -27,14 +26,14 @@ class ProductQuantityWithAddRemove extends StatelessWidget {
               ? OColors.darkerGrey
               : OColors.light,
         ),
-        const SizedBox(width: OSizes.spaceBtwItems),
+        SizedBox(width: Dimensions.height15),
         Text('2', style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(width: OSizes.spaceBtwItems),
+        SizedBox(width: Dimensions.height15),
         CircularIcon(
           icon: Iconsax.add,
-          width: 32,
-          height: 32,
-          size: OSizes.md,
+          width: Dimensions.height30,
+          height: Dimensions.height30,
+          size: Dimensions.height15,
           color: OColors.white,
           backgroundColor: OColors.primary,
         ),

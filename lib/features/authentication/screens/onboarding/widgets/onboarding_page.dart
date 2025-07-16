@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
@@ -15,7 +16,7 @@ class OnBoardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(OSizes.defaultSpace),
+      padding: EdgeInsets.all(Dimensions.height20),
       child: Column(
         children: [
           Image(
@@ -28,7 +29,7 @@ class OnBoardingPage extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: OSizes.spaceBtwItems),
+          SizedBox(height: Dimensions.height15),
           Text(
             subTitle,
             style: Theme.of(context).textTheme.bodyMedium,

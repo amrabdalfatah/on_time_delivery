@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
@@ -27,39 +28,22 @@ class VerticalImageText extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.only(right: OSizes.spaceBtwItems),
+        padding: EdgeInsets.only(right: Dimensions.height15),
         child: Column(
           children: [
             CircularImage(
               image: image,
               fit: BoxFit.fitWidth,
-              padding: OSizes.sm * 1.4,
+              padding: Dimensions.height10,
               isNetworkImage: isNetworkImage,
               backgroundColor: backgroundColor,
               // overlayColor: OHelperFunctions.isDarkMode(context)
               //     ? OColors.light
               //     : OColors.dark,
             ),
-            // Container(
-            //   width: 56,
-            //   height: 56,
-            //   padding: const EdgeInsets.all(OSizes.sm),
-            //   decoration: BoxDecoration(
-            //     color:
-            //         backgroundColor ?? (dark ? OColors.black : OColors.white),
-            //     borderRadius: BorderRadius.circular(100),
-            //   ),
-            //   child: Center(
-            //     child: Image(
-            //       image: AssetImage(image),
-            //       fit: BoxFit.cover,
-            //       color: dark ? OColors.light : OColors.dark,
-            //     ),
-            //   ),
-            // ),
-            const SizedBox(height: OSizes.spaceBtwItems / 2),
+            SizedBox(height: Dimensions.height10 / 2),
             SizedBox(
-              width: 55,
+              width: Dimensions.height50,
               child: Text(
                 title,
                 style: Theme.of(

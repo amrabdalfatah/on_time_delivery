@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 class SettingsMenuTile extends StatelessWidget {
   const SettingsMenuTile({
@@ -19,7 +20,7 @@ class SettingsMenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, size: 28, color: OColors.primary),
+      leading: Icon(icon, size: Dimensions.height30, color: OColors.primary),
       title: Text(title, style: Theme.of(context).textTheme.titleMedium),
       subtitle: Text(subTitle, style: Theme.of(context).textTheme.labelMedium),
       trailing: trailing,

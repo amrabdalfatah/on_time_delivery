@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class GridLayout extends StatelessWidget {
@@ -6,7 +7,7 @@ class GridLayout extends StatelessWidget {
     super.key,
     required this.itemCount,
     required this.itemBuilder,
-    this.mainAxisExtent = 288,
+    this.mainAxisExtent,
   });
 
   final int itemCount;
@@ -22,9 +23,9 @@ class GridLayout extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: OSizes.gridViewSpacing,
-        crossAxisSpacing: OSizes.gridViewSpacing,
-        mainAxisExtent: mainAxisExtent,
+        mainAxisSpacing: Dimensions.height15,
+        crossAxisSpacing: Dimensions.height15,
+        mainAxisExtent: mainAxisExtent ?? Dimensions.height100 * 2.8,
       ),
       itemBuilder: itemBuilder,
     );

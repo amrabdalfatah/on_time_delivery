@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class RoundedContainer extends StatelessWidget {
@@ -11,14 +12,14 @@ class RoundedContainer extends StatelessWidget {
     this.margin,
     this.padding,
     this.showBorder = false,
-    this.radius = OSizes.cardRadiusLg,
+    this.radius,
     this.backgroundColor = OColors.white,
     this.borderColor = OColors.borderPrimary,
   });
 
   final double? width;
   final double? height;
-  final double radius;
+  final double? radius;
   final Widget? child;
   final bool showBorder;
   final Color borderColor;
@@ -35,7 +36,7 @@ class RoundedContainer extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(radius ?? Dimensions.height10),
         border: showBorder ? Border.all(color: borderColor) : null,
       ),
       child: child,

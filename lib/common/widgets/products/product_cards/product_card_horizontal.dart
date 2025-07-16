@@ -10,6 +10,7 @@ import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
 import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
@@ -28,25 +29,25 @@ class ProductCardHorizontal extends StatelessWidget {
     );
     final dark = OHelperFunctions.isDarkMode(context);
     return Container(
-      width: 310,
+      width: Dimensions.height100 * 3,
       padding: const EdgeInsets.all(1),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(OSizes.productImageRadius),
+        borderRadius: BorderRadius.circular(Dimensions.height15),
         color: dark ? OColors.darkerGrey : OColors.softGrey,
       ),
       child: Row(
         children: [
           /// Thumbnail
           RoundedContainer(
-            height: 120,
-            padding: const EdgeInsets.all(OSizes.sm),
+            height: Dimensions.height100 * 1.2,
+            padding: EdgeInsets.all(Dimensions.width4 * 2),
             backgroundColor: dark ? OColors.dark : OColors.white,
             child: Stack(
               children: [
                 /// Thumbnail Image
                 SizedBox(
-                  height: 120,
-                  width: 120,
+                  height: Dimensions.height100 * 1.2,
+                  width: Dimensions.height100 * 1.2,
                   child: RoundedImage(
                     imageUrl: product.thumbnail,
                     applyImageRadius: true,
@@ -57,11 +58,11 @@ class ProductCardHorizontal extends StatelessWidget {
                   Positioned(
                     top: 12,
                     child: RoundedContainer(
-                      radius: OSizes.sm,
+                      radius: Dimensions.width4 * 2,
                       backgroundColor: OColors.secondary.withValues(alpha: 0.8),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: OSizes.sm,
-                        vertical: OSizes.xs,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Dimensions.width4 * 2,
+                        vertical: Dimensions.width4,
                       ),
                       child: Text(
                         '$salePercentage %',
@@ -82,9 +83,12 @@ class ProductCardHorizontal extends StatelessWidget {
 
           /// Details
           SizedBox(
-            width: 172,
+            width: Dimensions.height100 * 1.7,
             child: Padding(
-              padding: EdgeInsets.only(top: OSizes.sm, left: OSizes.sm),
+              padding: EdgeInsets.only(
+                top: Dimensions.width4 * 2,
+                left: Dimensions.width4 * 2,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -92,7 +96,7 @@ class ProductCardHorizontal extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ProductTitleText(title: product.title, smallSize: true),
-                      SizedBox(height: OSizes.spaceBtwItems / 2),
+                      SizedBox(height: Dimensions.width4 * 2),
                       BrandTitleWithVerifiedIcon(title: product.brand!.name),
                     ],
                   ),
@@ -106,7 +110,9 @@ class ProductCardHorizontal extends StatelessWidget {
                           children: [
                             if (product.salePrice > 0)
                               Padding(
-                                padding: const EdgeInsets.only(left: OSizes.sm),
+                                padding: EdgeInsets.only(
+                                  left: Dimensions.width4 * 2,
+                                ),
                                 child: Text(
                                   '\$ ${product.price}',
                                   style: Theme.of(context)
@@ -118,7 +124,9 @@ class ProductCardHorizontal extends StatelessWidget {
                                 ),
                               ),
                             Padding(
-                              padding: const EdgeInsets.only(left: OSizes.sm),
+                              padding: EdgeInsets.only(
+                                left: Dimensions.width4 * 2,
+                              ),
                               child: ProductPriceText(
                                 price: controller.getProductPrice(product),
                               ),
@@ -129,18 +137,16 @@ class ProductCardHorizontal extends StatelessWidget {
 
                       /// Add to Cart
                       Container(
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: OColors.dark,
                           borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(OSizes.cardRadiusMd),
-                            bottomRight: Radius.circular(
-                              OSizes.productImageRadius,
-                            ),
+                            topLeft: Radius.circular(Dimensions.width4 * 3),
+                            bottomRight: Radius.circular(Dimensions.height15),
                           ),
                         ),
                         child: SizedBox(
-                          width: OSizes.iconLg * 1.2,
-                          height: OSizes.iconLg * 1.2,
+                          width: Dimensions.height30 * 1.2,
+                          height: Dimensions.height30 * 1.2,
                           child: Center(
                             child: const Icon(
                               Iconsax.add,

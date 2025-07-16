@@ -12,6 +12,7 @@ import 'package:on_time_delivery/features/personalization/screens/profile/profil
 import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';
 import 'package:on_time_delivery/features/shop/screens/order/order.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
 
@@ -38,19 +39,19 @@ class SettingsScreen extends StatelessWidget {
                   UserProfileTile(
                     onPressed: () => Get.to(() => const ProfileScreen()),
                   ),
-                  const SizedBox(height: OSizes.spaceBtwSections),
+                  SizedBox(height: Dimensions.height30),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(OSizes.defaultSpace),
+              padding: EdgeInsets.all(Dimensions.height20),
               child: Column(
                 children: [
                   SectionHeading(
                     text: 'Account Settings',
                     showActionButton: false,
                   ),
-                  const SizedBox(height: OSizes.spaceBtwItems),
+                  SizedBox(height: Dimensions.height15),
                   SettingsMenuTile(
                     icon: Iconsax.safe_home,
                     title: 'My Addresses',
@@ -99,9 +100,9 @@ class SettingsScreen extends StatelessWidget {
                     subTitle: 'Manage data usage and connected accounts',
                     onTap: () {},
                   ),
-                  SizedBox(height: OSizes.spaceBtwSections),
+                  SizedBox(height: Dimensions.height30),
                   SectionHeading(text: 'App Settings', showActionButton: false),
-                  SizedBox(height: OSizes.spaceBtwItems),
+                  SizedBox(height: Dimensions.height15),
                   SettingsMenuTile(
                     icon: Iconsax.document_upload,
                     title: 'Load Data',
@@ -126,7 +127,7 @@ class SettingsScreen extends StatelessWidget {
                     subTitle: 'Set image quality to be seen',
                     trailing: Switch(value: false, onChanged: (value) {}),
                   ),
-                  SizedBox(height: OSizes.spaceBtwSections),
+                  SizedBox(height: Dimensions.height30),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
@@ -143,7 +144,7 @@ class SettingsScreen extends StatelessWidget {
                       child: const Text('Logout'),
                     ),
                   ),
-                  SizedBox(height: OSizes.spaceBtwSections * 2.5),
+                  SizedBox(height: Dimensions.height64),
                 ],
               ),
             ),

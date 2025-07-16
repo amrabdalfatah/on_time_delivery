@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'package:on_time_delivery/utils/constants/colors.dart';
@@ -9,11 +10,11 @@ class ShimmerEffect extends StatelessWidget {
     super.key,
     required this.width,
     required this.height,
-    this.radius = 15,
+    this.radius,
     this.color,
   });
 
-  final double width, height, radius;
+  final double? width, height, radius;
   final Color? color;
 
   @override
@@ -27,7 +28,7 @@ class ShimmerEffect extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           color: color ?? (dark ? OColors.darkerGrey : OColors.white),
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: BorderRadius.circular(radius ?? Dimensions.height15),
         ),
       ),
     );

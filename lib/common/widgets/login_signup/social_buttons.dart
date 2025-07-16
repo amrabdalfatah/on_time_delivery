@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/features/authentication/controllers/login/login_controller.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
@@ -17,28 +18,28 @@ class SocialButtons extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             border: Border.all(color: OColors.grey),
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(Dimensions.height100),
           ),
           child: IconButton(
             onPressed: () => controller.googleSignIn(),
-            icon: const Image(
-              width: OSizes.iconMd,
-              height: OSizes.iconMd,
+            icon: Image(
+              width: Dimensions.height30,
+              height: Dimensions.height30,
               image: AssetImage(OImages.googleLogo),
             ),
           ),
         ),
-        const SizedBox(width: OSizes.spaceBtwItems),
+        SizedBox(width: Dimensions.height15),
         Container(
           decoration: BoxDecoration(
             border: Border.all(color: OColors.grey),
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(Dimensions.height100),
           ),
           child: IconButton(
             onPressed: () {},
-            icon: const Image(
-              width: OSizes.iconMd,
-              height: OSizes.iconMd,
+            icon: Image(
+              width: Dimensions.height30,
+              height: Dimensions.height30,
               image: AssetImage(OImages.facebookLogo),
             ),
           ),

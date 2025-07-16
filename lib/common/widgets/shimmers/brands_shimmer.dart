@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 import '../layouts/grid_layout.dart';
 
@@ -12,9 +13,12 @@ class BrandsShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridLayout(
       itemCount: itemCount,
-      mainAxisExtent: 80,
+      mainAxisExtent: Dimensions.height80,
       itemBuilder: (_, __) {
-        return const ShimmerEffect(width: 300, height: 80);
+        return ShimmerEffect(
+          width: Dimensions.height100 * 3,
+          height: Dimensions.height80,
+        );
       },
     );
   }

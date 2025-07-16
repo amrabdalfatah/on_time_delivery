@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
@@ -16,7 +17,7 @@ class ReAuthLoginForm extends StatelessWidget {
       appBar: AppBar(title: Text('Re-Authenticate User')),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(OSizes.defaultSpace),
+          padding: EdgeInsets.all(Dimensions.height20),
           child: Form(
             key: controller.reAuthFormKey,
             child: Column(
@@ -32,7 +33,7 @@ class ReAuthLoginForm extends StatelessWidget {
                     labelText: OTexts.email,
                   ),
                 ),
-                const SizedBox(height: OSizes.spaceBtwInputFields),
+                SizedBox(height: Dimensions.height15),
 
                 /// Password
                 Obx(
@@ -57,7 +58,7 @@ class ReAuthLoginForm extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: OSizes.spaceBtwSections),
+                SizedBox(height: Dimensions.height30),
 
                 /// LoginButton
                 SizedBox(

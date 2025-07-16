@@ -6,6 +6,7 @@ import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
 import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
@@ -22,7 +23,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: OAppBar(showBackArrow: true, title: Text('Profile')),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(OSizes.defaultSpace),
+          padding: EdgeInsets.all(Dimensions.height20),
           child: Column(
             children: [
               SizedBox(
@@ -35,15 +36,15 @@ class ProfileScreen extends StatelessWidget {
                           ? networkImage
                           : OImages.appLogoPng;
                       return controller.imageUploading.value
-                          ? const ShimmerEffect(
-                              width: 80,
-                              height: 80,
-                              radius: 80,
+                          ? ShimmerEffect(
+                              width: Dimensions.height80,
+                              height: Dimensions.height80,
+                              radius: Dimensions.height80,
                             )
                           : CircularImage(
                               image: image,
-                              width: 80,
-                              height: 80,
+                              width: Dimensions.height80,
+                              height: Dimensions.height80,
                               isNetworkImage: networkImage.isNotEmpty,
                             );
                     }),
@@ -54,14 +55,14 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: OSizes.spaceBtwItems / 2),
+              SizedBox(height: Dimensions.width4 * 2),
               const Divider(),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               const SectionHeading(
                 text: 'Profile Information',
                 showActionButton: false,
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               ProfileMenu(
                 title: 'Name',
                 value: controller.user.value.fullName,
@@ -74,14 +75,14 @@ class ProfileScreen extends StatelessWidget {
                 value: controller.user.value.username,
                 onPressed: () {},
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               const Divider(),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               const SectionHeading(
                 text: 'Personal Information',
                 showActionButton: false,
               ),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               ProfileMenu(
                 title: 'User ID',
                 value: controller.user.value.id,
@@ -105,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () {},
               ),
               const Divider(),
-              const SizedBox(height: OSizes.spaceBtwItems),
+              SizedBox(height: Dimensions.height15),
               Center(
                 child: TextButton(
                   onPressed: () => controller.deleteAccountWarningPopup(),

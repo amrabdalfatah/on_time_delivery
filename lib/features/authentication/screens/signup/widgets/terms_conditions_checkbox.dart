@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/features/authentication/controllers/signup/signup_controller.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
@@ -16,8 +17,8 @@ class TermsAndConditionCheckBox extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: 24,
-          height: 24,
+          width: Dimensions.height20,
+          height: Dimensions.height20,
           child: Obx(
             () => Checkbox(
               value: controller.privacyPolicy.value,
@@ -26,7 +27,7 @@ class TermsAndConditionCheckBox extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: OSizes.spaceBtwItems),
+        SizedBox(height: Dimensions.height15),
         Text.rich(
           TextSpan(
             children: [

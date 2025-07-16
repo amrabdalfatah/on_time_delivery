@@ -7,6 +7,7 @@ import 'package:on_time_delivery/data/repositories/user/user_repository.dart';
 import 'package:on_time_delivery/features/authentication/screens/login/login.dart';
 import 'package:on_time_delivery/features/personalization/models/user_model.dart';
 import 'package:on_time_delivery/features/personalization/screens/profile/widgets/re_authenticate_user_login_form.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/network_manager.dart';
@@ -88,7 +89,7 @@ class UserController extends GetxController {
 
   void deleteAccountWarningPopup() {
     Get.defaultDialog(
-      contentPadding: const EdgeInsets.all(OSizes.md),
+      contentPadding: EdgeInsets.all(Dimensions.height15),
       title: 'Delete Account',
       middleText:
           'Are you sure you want to delete your account permanently? This action is not reversible and all of your data will be removed permanently.',
@@ -98,8 +99,8 @@ class UserController extends GetxController {
           backgroundColor: Colors.red,
           side: const BorderSide(color: Colors.red),
         ),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: OSizes.lg),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: Dimensions.height20),
           child: Text('Delete'),
         ),
       ),

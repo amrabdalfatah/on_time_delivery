@@ -64,7 +64,7 @@ class StoreScreen extends StatelessWidget {
                         text: 'Search in Store',
                         showBorder: true,
                         showBackground: false,
-                        margin: EdgeInsets.zero,
+                        margin: 0,
                       ),
                       const SizedBox(height: OSizes.spaceBtwSections),
 

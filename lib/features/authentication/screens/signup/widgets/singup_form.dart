@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/features/authentication/controllers/signup/signup_controller.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
@@ -33,7 +34,7 @@ class SignupForm extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: OSizes.spaceBtwInputFields),
+              SizedBox(width: Dimensions.height15),
               Expanded(
                 child: TextFormField(
                   controller: controller.lastName,
@@ -49,7 +50,7 @@ class SignupForm extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: OSizes.spaceBtwInputFields),
+          SizedBox(height: Dimensions.height15),
 
           /// User Name
           TextFormField(
@@ -62,7 +63,7 @@ class SignupForm extends StatelessWidget {
               prefixIcon: Icon(Iconsax.user_edit),
             ),
           ),
-          const SizedBox(height: OSizes.spaceBtwInputFields),
+          SizedBox(height: Dimensions.height15),
 
           /// Email
           TextFormField(
@@ -74,7 +75,7 @@ class SignupForm extends StatelessWidget {
               prefixIcon: Icon(Iconsax.direct),
             ),
           ),
-          const SizedBox(height: OSizes.spaceBtwInputFields),
+          SizedBox(height: Dimensions.height15),
 
           /// Phone Number
           TextFormField(
@@ -86,7 +87,7 @@ class SignupForm extends StatelessWidget {
               prefixIcon: Icon(Iconsax.call),
             ),
           ),
-          const SizedBox(height: OSizes.spaceBtwInputFields),
+          SizedBox(height: Dimensions.height15),
 
           /// Password
           Obx(
@@ -110,11 +111,11 @@ class SignupForm extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: OSizes.spaceBtwInputFields),
+          SizedBox(height: Dimensions.height15),
 
           /// Terms and Conditions
           const TermsAndConditionCheckBox(),
-          const SizedBox(height: OSizes.spaceBtwSections),
+          SizedBox(height: Dimensions.height30),
 
           /// Sign Up Button
           SizedBox(
@@ -124,7 +125,7 @@ class SignupForm extends StatelessWidget {
               child: const Text(OTexts.createAccount),
             ),
           ),
-          const SizedBox(height: OSizes.spaceBtwItems),
+          SizedBox(height: Dimensions.height15),
         ],
       ),
     );

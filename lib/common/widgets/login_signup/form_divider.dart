@@ -1,14 +1,9 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 class FormDivider extends StatelessWidget {
-  const FormDivider({
-    super.key,
-    required this.dividerText,
-  });
+  const FormDivider({super.key, required this.dividerText});
 
   final String dividerText;
 
@@ -17,24 +12,21 @@ class FormDivider extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Flexible(
+        Flexible(
           child: Divider(
             thickness: 0.5,
             color: OColors.darkGrey,
-            indent: 60,
-            endIndent: 5,
+            indent: Dimensions.height64,
+            endIndent: Dimensions.width4,
           ),
         ),
-        Text(
-          dividerText,
-          style: Theme.of(context).textTheme.labelMedium,
-        ),
-        const Flexible(
+        Text(dividerText, style: Theme.of(context).textTheme.labelMedium),
+        Flexible(
           child: Divider(
             thickness: 0.5,
             color: OColors.darkGrey,
-            indent: 5,
-            endIndent: 60,
+            indent: Dimensions.width4,
+            endIndent: Dimensions.height64,
           ),
         ),
       ],

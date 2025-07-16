@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class ProfileMenu extends StatelessWidget {
@@ -20,9 +21,7 @@ class ProfileMenu extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: OSizes.spaceBtwItems / 1.5,
-        ),
+        padding: EdgeInsets.symmetric(vertical: Dimensions.height10),
         child: Row(
           children: [
             Expanded(
@@ -41,12 +40,7 @@ class ProfileMenu extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            Expanded(
-              child: Icon(
-                icon,
-                size: 18,
-              ),
-            ),
+            Expanded(child: Icon(icon, size: Dimensions.height15)),
           ],
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
 import 'package:on_time_delivery/common/widgets/products/product_cards/product_card_vertical.dart';
 import 'package:on_time_delivery/features/shop/controllers/all_products_controller.dart';
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 class SortableProducts extends StatelessWidget {
@@ -40,7 +41,7 @@ class SortableProducts extends StatelessWidget {
                   )
                   .toList(),
         ),
-        const SizedBox(height: OSizes.spaceBtwSections),
+        SizedBox(height: Dimensions.height30),
 
         /// Products
         Obx(

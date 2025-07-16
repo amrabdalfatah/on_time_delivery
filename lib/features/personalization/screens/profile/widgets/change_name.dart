@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
@@ -24,7 +25,7 @@ class ChangeName extends StatelessWidget {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(OSizes.defaultSpace),
+        padding: EdgeInsets.all(Dimensions.height20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -33,7 +34,7 @@ class ChangeName extends StatelessWidget {
               'User real name for easy verification. This name will appear on several pages.',
               style: Theme.of(context).textTheme.labelMedium,
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             /// Text field and button
             Form(
@@ -50,7 +51,7 @@ class ChangeName extends StatelessWidget {
                       prefixIcon: Icon(Iconsax.user),
                     ),
                   ),
-                  const SizedBox(height: OSizes.spaceBtwInputFields),
+                  SizedBox(height: Dimensions.height15),
                   TextFormField(
                     controller: controller.lastName,
                     validator: (value) =>
@@ -64,7 +65,7 @@ class ChangeName extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             /// Save Button
             SizedBox(

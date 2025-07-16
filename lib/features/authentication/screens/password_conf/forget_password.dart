@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/features/authentication/controllers/forget_password/forget_password_controller.dart';
 import 'package:on_time_delivery/features/authentication/screens/password_conf/reset_password.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
@@ -16,7 +17,7 @@ class ForgetPasswordScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Padding(
-        padding: const EdgeInsets.all(OSizes.defaultSpace),
+        padding: EdgeInsets.all(Dimensions.height20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -25,12 +26,12 @@ class ForgetPasswordScreen extends StatelessWidget {
               OTexts.forgetPasswordTitle,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-            const SizedBox(height: OSizes.spaceBtwItems),
+            SizedBox(height: Dimensions.height15),
             Text(
               OTexts.forgetPasswordSubTitle,
               style: Theme.of(context).textTheme.labelMedium,
             ),
-            const SizedBox(height: OSizes.spaceBtwSections * 2),
+            SizedBox(height: Dimensions.height64),
 
             // TextField
             Form(
@@ -45,7 +46,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             // Submit Buttons
             SizedBox(

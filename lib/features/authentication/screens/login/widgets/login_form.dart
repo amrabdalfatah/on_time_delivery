@@ -4,6 +4,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/features/authentication/controllers/login/login_controller.dart';
 import 'package:on_time_delivery/features/authentication/screens/password_conf/forget_password.dart';
 import 'package:on_time_delivery/features/authentication/screens/signup/signup.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
@@ -17,7 +18,7 @@ class LoginForm extends StatelessWidget {
     return Form(
       key: controller.loginFormKey,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: OSizes.spaceBtwSections),
+        padding: EdgeInsets.symmetric(vertical: Dimensions.height30),
         child: Column(
           children: [
             /// Email
@@ -30,7 +31,7 @@ class LoginForm extends StatelessWidget {
                 labelText: OTexts.email,
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwInputFields),
+            SizedBox(height: Dimensions.height15),
 
             /// Password
             Obx(
@@ -55,7 +56,7 @@ class LoginForm extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwInputFields / 2),
+            SizedBox(height: Dimensions.height15),
 
             /// Remember Me and Forgot Password
             Row(
@@ -80,7 +81,7 @@ class LoginForm extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             /// Sign In Button
             SizedBox(
@@ -90,7 +91,7 @@ class LoginForm extends StatelessWidget {
                 child: const Text(OTexts.signIn),
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwItems),
+            SizedBox(height: Dimensions.height15),
 
             /// Create Account
             SizedBox(

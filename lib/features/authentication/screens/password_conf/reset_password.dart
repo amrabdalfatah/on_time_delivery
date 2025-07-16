@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/features/authentication/controllers/forget_password/forget_password_controller.dart';
 import 'package:on_time_delivery/features/authentication/screens/login/login.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
@@ -26,7 +27,7 @@ class ResetPasswordScreen extends StatelessWidget {
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.all(OSizes.defaultSpace),
+        padding: EdgeInsets.all(Dimensions.height20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -35,7 +36,7 @@ class ResetPasswordScreen extends StatelessWidget {
               image: AssetImage(OImages.appLogoPng),
               width: OHelperFunctions.screenWidth() * 0.6,
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             // Title and SubTitle
             Text(
@@ -43,19 +44,19 @@ class ResetPasswordScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: OSizes.spaceBtwItems),
+            SizedBox(height: Dimensions.height15),
             Text(
               OTexts.changeYourPasswordTitle,
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: OSizes.spaceBtwItems),
+            SizedBox(height: Dimensions.height15),
             Text(
               OTexts.changeYourPasswordSubTitle,
               style: Theme.of(context).textTheme.labelMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: OSizes.spaceBtwSections),
+            SizedBox(height: Dimensions.height30),
 
             // Button
             SizedBox(
@@ -65,7 +66,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 child: const Text(OTexts.done),
               ),
             ),
-            const SizedBox(height: OSizes.spaceBtwItems),
+            SizedBox(height: Dimensions.height15),
             SizedBox(
               width: double.infinity,
               child: TextButton(

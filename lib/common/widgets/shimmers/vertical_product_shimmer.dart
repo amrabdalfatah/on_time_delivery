@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/layouts/grid_layout.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 class VerticalProductShimmer extends StatelessWidget {
   const VerticalProductShimmer({super.key, this.itemCount = 4});
@@ -12,19 +12,28 @@ class VerticalProductShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridLayout(
       itemCount: itemCount,
-      itemBuilder: (_, __) => const SizedBox(
-        width: 180,
+      itemBuilder: (_, __) => SizedBox(
+        width: Dimensions.height100 * 1.8,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Image
-            ShimmerEffect(width: 180, height: 180),
-            SizedBox(height: OSizes.spaceBtwItems),
+            ShimmerEffect(
+              width: Dimensions.height100 * 1.8,
+              height: Dimensions.height100 * 1.8,
+            ),
+            SizedBox(height: Dimensions.height15),
 
             /// Text
-            ShimmerEffect(width: 160, height: 15),
-            SizedBox(height: OSizes.spaceBtwItems / 2),
-            ShimmerEffect(width: 110, height: 15),
+            ShimmerEffect(
+              width: Dimensions.height100 * 1.6,
+              height: Dimensions.height15,
+            ),
+            SizedBox(height: Dimensions.height15 / 2),
+            ShimmerEffect(
+              width: Dimensions.height100 * 1.1,
+              height: Dimensions.height15,
+            ),
           ],
         ),
       ),

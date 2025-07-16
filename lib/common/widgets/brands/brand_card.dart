@@ -4,6 +4,7 @@ import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/features/shop/models/brand_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
@@ -28,7 +29,10 @@ class BrandCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: RoundedContainer(
-        padding: const EdgeInsets.all(OSizes.sm),
+        padding: EdgeInsets.all(
+          // OSizes.sm
+          Dimensions.height10,
+        ),
         showBorder: showBorder,
         backgroundColor: Colors.transparent,
         child: Row(
@@ -41,7 +45,8 @@ class BrandCard extends StatelessWidget {
                 // overlayColor: dark ? OColors.white : OColors.black,
               ),
             ),
-            const SizedBox(width: OSizes.spaceBtwItems / 2),
+            // const SizedBox(width: OSizes.spaceBtwItems / 2),
+            SizedBox(width: Dimensions.height10),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

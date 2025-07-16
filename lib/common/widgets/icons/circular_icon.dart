@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
@@ -9,7 +10,7 @@ class CircularIcon extends StatelessWidget {
     required this.icon,
     this.width,
     this.height,
-    this.size = OSizes.lg,
+    this.size,
     this.onPressed,
     this.color,
     this.backgroundColor,
@@ -31,16 +32,12 @@ class CircularIcon extends StatelessWidget {
         color: backgroundColor != null
             ? backgroundColor!
             : OHelperFunctions.isDarkMode(context)
-                ? OColors.black.withValues(alpha: 0.9)
-                : OColors.white.withValues(alpha: 0.9),
+            ? OColors.black.withValues(alpha: 0.9)
+            : OColors.white.withValues(alpha: 0.9),
       ),
       child: IconButton(
         onPressed: onPressed,
-        icon: Icon(
-          icon,
-          color: color,
-          size: size,
-        ),
+        icon: Icon(icon, color: color, size: size ?? Dimensions.height20),
       ),
     );
   }
