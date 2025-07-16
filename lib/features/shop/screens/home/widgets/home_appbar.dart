@@ -39,14 +39,7 @@ class HomeAppBar extends StatelessWidget {
           }),
         ],
       ),
-      actions: [
-        CartCounterIcon(
-          onPressed: () {
-            Get.to(() => const CartScreen());
-          },
-          iconColor: OColors.white,
-        ),
-      ],
+      actions: [CartCounterIcon(iconColor: OColors.white)],
     );
   }
 }

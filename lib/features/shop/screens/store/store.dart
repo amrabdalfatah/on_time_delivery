@@ -12,7 +12,6 @@ import 'package:on_time_delivery/features/shop/controllers/brand_controller.dart
 import 'package:on_time_delivery/features/shop/controllers/category_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/brand/all_brands.dart';
 import 'package:on_time_delivery/features/shop/screens/brand/brand_products.dart';
-import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';
 import 'package:on_time_delivery/features/shop/screens/store/widgets/category_tab.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
@@ -33,13 +32,7 @@ class StoreScreen extends StatelessWidget {
             'Store',
             style: Theme.of(context).textTheme.headlineMedium,
           ),
-          actions: [
-            CartCounterIcon(
-              onPressed: () {
-                Get.to(() => const CartScreen());
-              },
-            ),
-          ],
+          actions: [CartCounterIcon()],
         ),
         body: NestedScrollView(
           headerSliverBuilder: (_, innerBoxIsScrolled) {

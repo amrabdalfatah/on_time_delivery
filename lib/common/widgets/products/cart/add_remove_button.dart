@@ -7,7 +7,15 @@ import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductQuantityWithAddRemove extends StatelessWidget {
-  const ProductQuantityWithAddRemove({super.key});
+  const ProductQuantityWithAddRemove({
+    super.key,
+    required this.quantity,
+    this.add,
+    this.remove,
+  });
+
+  final int quantity;
+  final VoidCallback? add, remove;
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +33,13 @@ class ProductQuantityWithAddRemove extends StatelessWidget {
           backgroundColor: OHelperFunctions.isDarkMode(context)
               ? OColors.darkerGrey
               : OColors.light,
+          onPressed: remove,
         ),
         SizedBox(width: Dimensions.height15),
-        Text('2', style: Theme.of(context).textTheme.titleSmall),
+        Text(
+          quantity.toString(),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
         SizedBox(width: Dimensions.height15),
         CircularIcon(
           icon: Iconsax.add,
@@ -36,6 +48,7 @@ class ProductQuantityWithAddRemove extends StatelessWidget {
           size: Dimensions.height15,
           color: OColors.white,
           backgroundColor: OColors.primary,
+          onPressed: add,
         ),
       ],
     );

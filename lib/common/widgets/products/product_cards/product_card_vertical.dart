@@ -9,6 +9,7 @@ import 'package:on_time_delivery/common/widgets/products/favorite_icon/favorite_
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_price_text.dart';
 import 'package:on_time_delivery/common/widgets/texts/product_title_text.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/cart_controller.dart';
 import 'package:on_time_delivery/features/shop/controllers/product/product_controller.dart';
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/features/shop/screens/product_details/product_detail.dart';
@@ -127,27 +128,57 @@ class ProductCardVertical extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    color: OColors.dark,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(Dimensions.width4 * 3),
-                      bottomRight: Radius.circular(Dimensions.width4 * 4),
-                    ),
-                  ),
-                  child: SizedBox(
-                    width: Dimensions.height30 * 1.2,
-                    height: Dimensions.height30 * 1.2,
-                    child: Center(
-                      child: const Icon(Iconsax.add, color: OColors.white),
-                    ),
-                  ),
-                ),
+                ProductCardAddToCartButton(product: product),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class ProductCardAddToCartButton extends StatelessWidget {
+  const ProductCardAddToCartButton({super.key, required this.product});
+
+  final ProductModel product;
+
+  @override
+  Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    return InkWell(
+      onTap: () {
+        final cartItem = cartController.convertToCartItem(product, 1);
+        cartController.addOneToCart(cartItem);
+      },
+      child: Obx(() {
+        final productQuantityInCart = cartController.getProductQuantityInCart(
+          product.id,
+        );
+        return Container(
+          decoration: BoxDecoration(
+            color: productQuantityInCart > 0 ? OColors.primary : OColors.dark,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(Dimensions.width4 * 3),
+              bottomRight: Radius.circular(Dimensions.width4 * 4),
+            ),
+          ),
+          child: SizedBox(
+            width: Dimensions.height30 * 1.2,
+            height: Dimensions.height30 * 1.2,
+            child: Center(
+              child: productQuantityInCart > 0
+                  ? Text(
+                      productQuantityInCart.toString(),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge!.apply(color: OColors.white),
+                    )
+                  : const Icon(Iconsax.add, color: OColors.white),
+            ),
+          ),
+        );
+      }),
     );
   }
 }
