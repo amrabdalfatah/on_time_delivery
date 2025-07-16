@@ -11,6 +11,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'On Time',
       initialBinding: GeneralBindings(),
       themeMode: ThemeMode.system,
       theme: OAppTheme.lightTheme,

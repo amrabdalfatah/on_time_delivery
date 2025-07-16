@@ -30,8 +30,8 @@ class CircularImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width ?? Dimensions.height50,
-      height: height ?? Dimensions.height50,
+      width: width ?? Dimensions.height64,
+      height: height ?? Dimensions.height64,
       padding: EdgeInsets.all(Dimensions.height10),
       decoration: BoxDecoration(
         color:
@@ -51,9 +51,9 @@ class CircularImage extends StatelessWidget {
                   imageUrl: image,
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
                       ShimmerEffect(
-                        width: Dimensions.height50,
-                        height: Dimensions.height50,
-                        radius: Dimensions.height50,
+                        width: Dimensions.height64,
+                        height: Dimensions.height64,
+                        radius: Dimensions.height64,
                       ),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 )

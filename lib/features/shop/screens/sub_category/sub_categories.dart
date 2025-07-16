@@ -28,12 +28,12 @@ class SubCategoriesScreen extends StatelessWidget {
           child: Column(
             children: [
               /// Banner
-              const RoundedImage(
-                imageUrl: OImages.appLogo,
-                width: double.infinity,
-                applyImageRadius: true,
-              ),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              // const RoundedImage(
+              //   imageUrl: OImages.appLogo,
+              //   width: double.infinity,
+              //   applyImageRadius: true,
+              // ),
+              // const SizedBox(height: OSizes.spaceBtwSections),
 
               /// Sub-Categories
               FutureBuilder(

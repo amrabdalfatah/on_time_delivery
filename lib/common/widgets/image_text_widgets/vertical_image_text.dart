@@ -43,7 +43,7 @@ class VerticalImageText extends StatelessWidget {
             ),
             SizedBox(height: Dimensions.height10 / 2),
             SizedBox(
-              width: Dimensions.height50,
+              // width: Dimensions.height64,
               child: Text(
                 title,
                 style: Theme.of(

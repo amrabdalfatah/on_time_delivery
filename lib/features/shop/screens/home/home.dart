@@ -34,9 +34,9 @@ class HomeScreen extends StatelessWidget {
                   HomeAppBar(),
                   SizedBox(height: OSizes.spaceBtwSections),
 
-                  // Searchbar
-                  SearchContainer(text: "Search in Store"),
-                  SizedBox(height: OSizes.spaceBtwSections),
+                  /// Searchbar
+                  // SearchContainer(text: "Search in Store"),
+                  // SizedBox(height: OSizes.spaceBtwSections),
 
                   // Categories
                   Padding(
@@ -64,8 +64,8 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 children: [
                   /// Promo Slider
-                  PromoSlider(),
-                  const SizedBox(height: OSizes.spaceBtwSections),
+                  // PromoSlider(),
+                  // const SizedBox(height: OSizes.spaceBtwSections),
 
                   /// Heading
                   SectionHeading(

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
 import 'package:on_time_delivery/data/repositories/address/address_repository.dart';
 import 'package:on_time_delivery/features/personalization/models/address_model.dart';
+import 'package:on_time_delivery/features/personalization/screens/address/add_new_address.dart';
+import 'package:on_time_delivery/features/personalization/screens/address/widgets/single_address.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
+import 'package:on_time_delivery/utils/helpers/cloud_helper_functions.dart';
 import 'package:on_time_delivery/utils/helpers/network_manager.dart';
 import 'package:on_time_delivery/utils/popups/full_screen_loader.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
@@ -128,6 +133,50 @@ class AddressController extends GetxController {
       FullScreenLoader.stopLoading();
       OLoaders.errorSnackBar(title: 'Address not found', message: e.toString());
     }
+  }
+
+  Future<dynamic> selectAddressPopup(BuildContext context) {
+    return showModalBottomSheet(
+      context: context,
+      builder: (_) => Container(
+        padding: EdgeInsets.all(Dimensions.height15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeading(text: 'Select Address', showActionButton: false),
+            FutureBuilder(
+              future: getAllUserAddresses(),
+              builder: (_, snapshot) {
+                final response = CloudHelperFunctions.checkMultiRecordState(
+                  snapshot: snapshot,
+                );
+                if (response != null) return response;
+
+                return ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: snapshot.data!.length,
+                  itemBuilder: (_, index) => SingleAddress(
+                    address: snapshot.data![index],
+                    onTap: () async {
+                      await selectAddress(snapshot.data![index]);
+                      Get.back();
+                    },
+                  ),
+                );
+              },
+            ),
+            SizedBox(height: Dimensions.height20),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => Get.to(() => const AddNewAddressScreen()),
+                child: const Text('Add new address'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void resetFormFields() {

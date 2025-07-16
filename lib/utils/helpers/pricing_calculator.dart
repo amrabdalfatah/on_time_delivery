@@ -35,7 +35,7 @@ class OPricingCalculator {
     //   'CA': 0.13, // 13% tax
     // };
     // return taxRates[location] ?? 0.0; // Default to 0% if location not found
-    return 0.10;
+    return 0.14;
   }
 
   static double getShippingCost(String location) {
@@ -47,7 +47,7 @@ class OPricingCalculator {
     //   'CA': 8.99, // $8.99 shipping
     // };
     // return shippingCosts[location] ?? 0.0; // Default to $0 if location not found
-    return 5.0;
+    return 50.00;
   }
 
   /// Sum all cart values and return the total price

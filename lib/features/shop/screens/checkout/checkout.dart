@@ -4,6 +4,8 @@ import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:on_time_delivery/common/widgets/products/cart/coupon_widget.dart';
 import 'package:on_time_delivery/common/widgets/success_screen/success_screen.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/cart_controller.dart';
+import 'package:on_time_delivery/features/shop/controllers/product/order_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/widgets/cart_items.dart';
 import 'package:on_time_delivery/features/shop/screens/checkout/widgets/billing_address_section.dart';
 import 'package:on_time_delivery/features/shop/screens/checkout/widgets/billing_amount_section.dart';
@@ -13,12 +15,18 @@ import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
+import 'package:on_time_delivery/utils/helpers/pricing_calculator.dart';
+import 'package:on_time_delivery/utils/popups/loaders.dart';
 
 class CheckoutScreen extends StatelessWidget {
   const CheckoutScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = CartController.instance;
+    final subTotal = controller.totalCartPrice.value;
+    final orderController = Get.put(OrderController());
+    final totalAmount = OPricingCalculator.calculateTotalPrice(subTotal, 'EG');
     final dark = OHelperFunctions.isDarkMode(context);
     return Scaffold(
       appBar: OAppBar(
@@ -38,8 +46,8 @@ class CheckoutScreen extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwSections),
 
               /// Coupon TextField
-              CouponCode(),
-              const SizedBox(height: OSizes.spaceBtwSections),
+              // CouponCode(),
+              // const SizedBox(height: OSizes.spaceBtwSections),
 
               /// Billing Section
               RoundedContainer(
@@ -74,17 +82,13 @@ class CheckoutScreen extends StatelessWidget {
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(OSizes.defaultSpace / 3),
         child: ElevatedButton(
-          onPressed: () {
-            Get.to(
-              () => SuccessScreen(
-                image: OImages.paymentSuccess,
-                title: 'Payment Success!',
-                subTitle: 'Your item will be shipped soon!',
-                onPressed: () => Get.offAll(() => const NavigationMenu()),
-              ),
-            );
-          },
-          child: Text('Checkout \$256.0'),
+          onPressed: subTotal > 0
+              ? () => orderController.processOrder(totalAmount)
+              : () => OLoaders.warningSnackBar(
+                  title: 'Empty Cart',
+                  message: 'Add items in the cart in order to proceed.',
+                ),
+          child: Text('Checkout \$$totalAmount'),
         ),
       ),
     );
