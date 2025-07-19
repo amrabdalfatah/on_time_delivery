@@ -32,11 +32,11 @@ class SignupScreen extends StatelessWidget {
               SignupForm(),
 
               // Divider
-              FormDivider(dividerText: OTexts.orSignUpWith.capitalize!),
-              SizedBox(height: Dimensions.height15),
+              // FormDivider(dividerText: OTexts.orSignUpWith.capitalize!),
+              // SizedBox(height: Dimensions.height15),
 
               // Social Buttons
-              SocialButtons(),
+              // SocialButtons(),
             ],
           ),
         ),

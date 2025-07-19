@@ -99,12 +99,8 @@ class ProfileScreen extends StatelessWidget {
                 value: controller.user.value.phoneNumber,
                 onPressed: () {},
               ),
-              ProfileMenu(title: 'Gender', value: 'Male', onPressed: () {}),
-              ProfileMenu(
-                title: 'Date of Birth',
-                value: '15 Feb, 1994',
-                onPressed: () {},
-              ),
+              // ProfileMenu(title: 'Gender', value: '', onPressed: () {}),
+              // ProfileMenu(title: 'Date of Birth', value: '', onPressed: () {}),
               const Divider(),
               SizedBox(height: Dimensions.height15),
               Center(

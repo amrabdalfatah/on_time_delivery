@@ -1,4 +1,6 @@
+import 'package:on_time_delivery/features/shop/models/brand_model.dart';
 import 'package:on_time_delivery/features/shop/models/category_model.dart';
+import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/routes/routes.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 
@@ -68,6 +70,51 @@ class DummyData {
       name: 'Home\'s Food',
       image: 'assets/images/categories/byti.png',
       isFeatured: true,
+    ),
+  ];
+
+  static final List<ProductModel> products = [
+    ProductModel(
+      id: '3',
+      title: 'دنيس',
+      stock: 90,
+      price: 295,
+      thumbnail: '',
+      sku: 'any',
+      brand: BrandModel(id: '1', image: '', name: 'Fares Seafood Restaurant'),
+      images: ['', '', ''],
+      salePrice: 0.0,
+      isFeatured: true,
+      categoryId: '1',
+      description: 'دنيس',
+    ),
+    ProductModel(
+      id: '4',
+      title: 'قاروص',
+      stock: 90,
+      price: 295,
+      thumbnail: '',
+      sku: 'any',
+      brand: BrandModel(id: '1', image: '', name: 'Fares Seafood Restaurant'),
+      images: ['', '', ''],
+      salePrice: 0.0,
+      isFeatured: true,
+      categoryId: '1',
+      description: 'قاروص',
+    ),
+    ProductModel(
+      id: '5',
+      title: 'بربوني',
+      stock: 90,
+      price: 400,
+      thumbnail: '',
+      sku: 'any',
+      brand: BrandModel(id: '1', image: '', name: 'Fares Seafood Restaurant'),
+      images: ['', '', ''],
+      salePrice: 0.0,
+      isFeatured: true,
+      categoryId: '1',
+      description: 'بربوني',
     ),
   ];
 }

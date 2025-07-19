@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:on_time_delivery/data/repositories/categories/category_repository.dart';
 import 'package:on_time_delivery/data/repositories/product/product_repository.dart';
+import 'package:on_time_delivery/dummy_data.dart';
 import 'package:on_time_delivery/features/shop/models/category_model.dart';
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
@@ -25,7 +26,7 @@ class CategoryController extends GetxController {
       // show loader while loading categories
       isLoading.value = true;
       // fetch categories from data source
-      // await _categoryRepository.uploadDummyData(DummyData.categories);
+      // await _categoryRepository.uploadDummyDataProduct(DummyData.products);
       final categories = await _categoryRepository.getAllCategories();
       // update the categories list
       // allCategories.value = [];

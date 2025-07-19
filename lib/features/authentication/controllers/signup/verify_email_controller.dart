@@ -26,7 +26,8 @@ class VerifyEmailController extends GetxController {
       await AuthenticationRepository.instance.sendEmailVerification();
       OLoaders.successSnackBar(
         title: 'Email Sent',
-        message: 'Please check your email for verification link.',
+        message:
+            'Please check your email for verification link. You can get link for spam on your Gmail',
       );
     } catch (e) {
       OLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());

@@ -27,11 +27,11 @@ class LoginScreen extends StatelessWidget {
               const LoginForm(),
 
               // Divider
-              FormDivider(dividerText: OTexts.orSignInWith.capitalize!),
-              SizedBox(height: Dimensions.height30),
+              // FormDivider(dividerText: OTexts.orSignInWith.capitalize!),
+              // SizedBox(height: Dimensions.height30),
 
               // Footer
-              const SocialButtons(),
+              // const SocialButtons(),
             ],
           ),
         ),

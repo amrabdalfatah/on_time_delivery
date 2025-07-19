@@ -46,6 +46,7 @@ class SignupController extends GetxController {
       }
       // privacy policy
       if (!privacyPolicy.value) {
+        FullScreenLoader.stopLoading();
         OLoaders.warningSnackBar(
           title: 'Accept Privacy Policy',
           message:

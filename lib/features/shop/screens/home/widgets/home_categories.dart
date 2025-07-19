@@ -37,9 +37,9 @@ class HomeCategories extends StatelessWidget {
             return VerticalImageText(
               image: category.image,
               title: category.name,
-              onTap: () {
-                Get.to(() => SubCategoriesScreen(category: category));
-              },
+              // onTap: () {
+              //   Get.to(() => SubCategoriesScreen(category: category));
+              // },
             );
           },
         ),
