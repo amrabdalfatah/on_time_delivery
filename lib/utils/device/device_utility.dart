@@ -28,7 +28,8 @@ class ODeviceUtils {
 
   static void setFullScreen(bool enable) {
     SystemChrome.setEnabledSystemUIMode(
-        enable ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge);
+      enable ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge,
+    );
   }
 
   static double getScreenHeight(BuildContext context) {
@@ -77,7 +78,8 @@ class ODeviceUtils {
   }
 
   static Future<void> setPreferredOrientations(
-      List<DeviceOrientation> orientations) async {
+    List<DeviceOrientation> orientations,
+  ) async {
     await SystemChrome.setPreferredOrientations(orientations);
   }
 
@@ -86,8 +88,10 @@ class ODeviceUtils {
   }
 
   static void showStatusBar() {
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
-        overlays: SystemUiOverlay.values);
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: SystemUiOverlay.values,
+    );
   }
 
   static Future<bool> hasInternetConnection() async {
@@ -107,6 +111,19 @@ class ODeviceUtils {
     return Platform.isAndroid;
   }
 
+  static bool isDesktopScreen(BuildContext context) {
+    return MediaQuery.of(context).size.width >= 1366;
+  }
+
+  static bool isTabletScreen(BuildContext context) {
+    return MediaQuery.of(context).size.width < 1366 &&
+        MediaQuery.of(context).size.width >= 768;
+  }
+
+  static bool isMobileScreen(BuildContext context) {
+    return MediaQuery.of(context).size.width < 768;
+  }
+
   static void launchUrl(String url) async {
     if (await canLaunchUrlString(url)) {
       await launchUrlString(url);
@@ -114,6 +131,4 @@ class ODeviceUtils {
       throw 'Could not launch $url';
     }
   }
-
-
 }
