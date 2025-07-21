@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class OnBoardingPage extends StatelessWidget {

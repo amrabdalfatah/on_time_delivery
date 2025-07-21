@@ -5,7 +5,6 @@ import 'package:on_time_delivery/features/authentication/controllers/login/login
 import 'package:on_time_delivery/features/authentication/screens/password_conf/forget_password.dart';
 import 'package:on_time_delivery/features/authentication/screens/signup/signup.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/device/device_utility.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
