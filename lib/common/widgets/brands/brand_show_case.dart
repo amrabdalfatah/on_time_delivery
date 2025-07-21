@@ -8,7 +8,6 @@ import 'package:on_time_delivery/features/shop/models/brand_model.dart';
 import 'package:on_time_delivery/features/shop/screens/brand/brand_products.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class BrandShowcase extends StatelessWidget {

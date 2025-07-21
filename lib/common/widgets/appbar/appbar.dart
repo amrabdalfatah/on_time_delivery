@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/device/device_utility.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
-import 'package:on_time_delivery/common/widgets/icons/circular_icon.dart';
 import 'package:on_time_delivery/common/widgets/images/rounded_image.dart';
 import 'package:on_time_delivery/common/widgets/products/favorite_icon/favorite_icon.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
@@ -11,8 +10,6 @@ import 'package:on_time_delivery/features/shop/controllers/product/product_contr
 import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/image_strings.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductCardHorizontal extends StatelessWidget {

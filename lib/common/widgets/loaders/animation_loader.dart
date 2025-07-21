@@ -3,7 +3,6 @@ import 'package:lottie/lottie.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 
 import '../../../utils/constants/colors.dart';
-import '../../../utils/constants/sizes.dart';
 
 class AnimationLoaderWidget extends StatelessWidget {
   const AnimationLoaderWidget({

@@ -13,3 +13,5 @@ enum PaymentMethod {
   razorPay,
   paytm,
 }
+
+enum Persons { admin, service, business, customer }

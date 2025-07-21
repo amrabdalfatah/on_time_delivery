@@ -18,14 +18,14 @@ class Dimensions {
   static double heightImage = screenHeight / 2.2;
   static double heightHalf = screenHeight / 1.75;
   // Dynamic Width, padding, and margin
-  static double width4 = screenHeight / 210;
-  static double width10 = screenHeight / 84.4;
-  static double width15 = screenHeight / 56.27;
-  static double width20 = screenHeight / 42.2;
-  static double width30 = screenHeight / 28.13;
-  static double width45 = screenHeight / 18.76;
-  static double width70 = screenHeight / 12.05;
-  static double width100 = screenHeight / 8.44;
+  static double width4 = screenWidth / 210;
+  static double width10 = screenWidth / 84.4;
+  static double width15 = screenWidth / 56.27;
+  static double width20 = screenWidth / 42.2;
+  static double width30 = screenWidth / 28.13;
+  static double width45 = screenWidth / 18.76;
+  static double width70 = screenWidth / 12.05;
+  static double width100 = screenWidth / 8.44;
   // Font Size
   static double font12 = screenHeight / 70.3;
   static double font16 = screenHeight / 52.75;

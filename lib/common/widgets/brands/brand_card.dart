@@ -3,11 +3,8 @@ import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded
 import 'package:on_time_delivery/common/widgets/images/circular_image.dart';
 import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:on_time_delivery/features/shop/models/brand_model.dart';
-import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
-import 'package:on_time_delivery/utils/constants/image_strings.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class BrandCard extends StatelessWidget {

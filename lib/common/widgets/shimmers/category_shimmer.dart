@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:on_time_delivery/common/widgets/shimmers/shimmer.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 import '../../../utils/constants/dimensions.dart';
 

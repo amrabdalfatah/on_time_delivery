@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:on_time_delivery/features/shop/models/category_model.dart';
-import 'package:on_time_delivery/features/shop/models/product_model.dart';
 import 'package:on_time_delivery/firebase_storage_service.dart';
 import 'package:on_time_delivery/utils/exceptions/firebase_exceptions.dart';
 import 'package:on_time_delivery/utils/exceptions/platform_exceptions.dart';

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
 import 'package:on_time_delivery/common/styles/spacing_styles.dart';
-import 'package:on_time_delivery/common/widgets/login_signup/form_divider.dart';
-import 'package:on_time_delivery/common/widgets/login_signup/social_buttons.dart';
-import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/texts.dart';
+import 'package:on_time_delivery/common/widgets/layouts/templates/site_layout.dart';
+import 'package:on_time_delivery/features/authentication/screens/login/responsive_screens/login_desktop_tablet.dart';
+import 'package:on_time_delivery/features/authentication/screens/login/responsive_screens/login_mobile.dart';
 
 import 'widgets/login_form.dart';
 import 'widgets/login_header.dart';
@@ -14,28 +12,10 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: OSpacingStyle.paddingWithAppbarHeight,
-          child: Column(
-            children: [
-              // Logo, Title and SubTitle
-              const LoginHeader(),
-
-              // Form
-              const LoginForm(),
-
-              // Divider
-              // FormDivider(dividerText: OTexts.orSignInWith.capitalize!),
-              // SizedBox(height: Dimensions.height30),
-
-              // Footer
-              // const SocialButtons(),
-            ],
-          ),
-        ),
-      ),
+    return const SiteTemplate(
+      useLayout: false,
+      desktop: LoginScreenDesktopTablet(),
+      mobile: LoginScreenMobile(),
     );
   }
 }

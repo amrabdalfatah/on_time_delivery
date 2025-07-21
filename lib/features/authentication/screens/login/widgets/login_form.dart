@@ -7,6 +7,7 @@ import 'package:on_time_delivery/features/authentication/screens/signup/signup.d
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
+import 'package:on_time_delivery/utils/device/device_utility.dart';
 import 'package:on_time_delivery/utils/validators/validation.dart';
 
 class LoginForm extends StatelessWidget {
@@ -75,10 +76,11 @@ class LoginForm extends StatelessWidget {
                   ],
                 ),
                 // Fotgot Password
-                TextButton(
-                  onPressed: () => Get.to(() => const ForgetPasswordScreen()),
-                  child: const Text(OTexts.forgotPassword),
-                ),
+                if (ODeviceUtils.isMobileScreen(context))
+                  TextButton(
+                    onPressed: () => Get.to(() => const ForgetPasswordScreen()),
+                    child: const Text(OTexts.forgotPassword),
+                  ),
               ],
             ),
             SizedBox(height: Dimensions.height30),
@@ -94,15 +96,16 @@ class LoginForm extends StatelessWidget {
             SizedBox(height: Dimensions.height15),
 
             /// Create Account
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () => Get.to(
-                  () => const SignupScreen(),
-                ), // Add your sign in logic here
-                child: const Text(OTexts.createAccount),
+            if (ODeviceUtils.isMobileScreen(context))
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => Get.to(
+                    () => const SignupScreen(),
+                  ), // Add your sign in logic here
+                  child: const Text(OTexts.createAccount),
+                ),
               ),
-            ),
           ],
         ),
       ),

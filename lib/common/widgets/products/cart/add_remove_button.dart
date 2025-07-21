@@ -3,7 +3,6 @@ import 'package:iconsax/iconsax.dart';
 import 'package:on_time_delivery/common/widgets/icons/circular_icon.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class ProductQuantityWithAddRemove extends StatelessWidget {

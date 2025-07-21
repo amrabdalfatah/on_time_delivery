@@ -23,6 +23,10 @@ class ORoutes {
   static const onBoarding = '/on-boarding';
 
   /// Admin Routes
+  static const login = '/login';
+  static const forgetPass = '/forgetPassword';
+  static const resetPass = '/resetPassword';
+
   static const dashboard = '/dashboard';
   static const media = '/media';
 

@@ -43,6 +43,21 @@ class AppRoutes {
 
     /// Admin Routes
     // GetPage(
+    //   name: ORoutes.login,
+    //   page: () => const AdminLoginScreen(),
+    //   middlewares: [ORouteMiddleware()],
+    // ),
+    // GetPage(
+    //   name: ORoutes.dashboard,
+    //   page: () => const DashboardScreen(),
+    //   middlewares: [ORouteMiddleware()],
+    // ),
+    // GetPage(
+    //   name: ORoutes.dashboard,
+    //   page: () => const DashboardScreen(),
+    //   middlewares: [ORouteMiddleware()],
+    // ),
+    // GetPage(
     //   name: ORoutes.dashboard,
     //   page: () => const DashboardScreen(),
     //   middlewares: [ORouteMiddleware()],
