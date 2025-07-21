@@ -5,7 +5,7 @@ import 'package:on_time_delivery/common/widgets/texts/brand_title_text_with_veri
 import 'package:on_time_delivery/features/shop/models/brand_model.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/enums.dart';
-import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
+// import 'package:on_time_delivery/utils/helpers/helper_functions.dart';
 
 class BrandCard extends StatelessWidget {
   const BrandCard({
@@ -21,7 +21,7 @@ class BrandCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = OHelperFunctions.isDarkMode(context);
+    // final dark = OHelperFunctions.isDarkMode(context);
 
     return GestureDetector(
       onTap: onTap,
