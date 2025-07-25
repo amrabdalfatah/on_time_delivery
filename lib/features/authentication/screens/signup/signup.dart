@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:get/utils.dart';
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:on_time_delivery/common/styles/spacing_styles.dart';
 import 'package:on_time_delivery/common/widgets/login_signup/form_divider.dart';
 import 'package:on_time_delivery/common/widgets/login_signup/social_buttons.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
@@ -14,14 +16,24 @@ class SignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      // appBar: AppBar(),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(Dimensions.height20),
+          padding: OSpacingStyle.paddingWithAppbarHeight,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Title
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  IconButton(
+                    icon: const Icon(Iconsax.arrow_left),
+                    onPressed: () => Get.back(),
+                  ),
+                  SizedBox(width: Dimensions.width10),
+                ],
+              ),
               Text(
                 OTexts.signupTitle,
                 style: Theme.of(context).textTheme.headlineMedium,

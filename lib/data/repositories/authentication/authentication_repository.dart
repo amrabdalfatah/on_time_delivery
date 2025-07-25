@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +12,9 @@ import 'package:on_time_delivery/features/authentication/screens/login/login.dar
 import 'package:on_time_delivery/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:on_time_delivery/features/authentication/screens/signup/verify_email.dart';
 import 'package:on_time_delivery/navigation_menu.dart';
+import 'package:on_time_delivery/routes/routes.dart';
+import 'package:on_time_delivery/utils/constants/enums.dart';
+import 'package:on_time_delivery/utils/device/device_utility.dart';
 import 'package:on_time_delivery/utils/local_storage/storage_utility.dart';
 import '../../../utils/exceptions/firebase_auth_exceptions.dart';
 import '../../../utils/exceptions/firebase_exceptions.dart';
@@ -24,34 +29,51 @@ class AuthenticationRepository extends GetxController {
   final _auth = FirebaseAuth.instance;
 
   /// Get Authentication User Data
-  User get authUser => _auth.currentUser!;
+  User? get authUser => _auth.currentUser;
+
+  /// Get IsAuthenticated User
+  bool get isAuthenticated => _auth.currentUser != null;
 
   /// Called from main.dart on app start
   @override
   void onReady() {
     FlutterNativeSplash.remove();
-    screenRedirect();
+    _auth.setPersistence(Persistence.LOCAL);
+    // if (Platform.isAndroid || Platform.isIOS) {
+    //   FlutterNativeSplash.remove();
+    // } else {
+    //   _auth.setPersistence(Persistence.LOCAL);
+    //   // screenRedirect();
+    // }
   }
 
   /// Function to show Relevant Screen
-  screenRedirect() async {
+  screenRedirect(AppRole role) async {
     // localStorage.write('REMEMBER_ME_EMAIL', email.text.trim());
     // localStorage.write('REMEMBER_ME_PASSWORD', password.text.trim());
     final user = _auth.currentUser;
     if (user != null) {
-      if (user.emailVerified) {
-        // initialize user specific storage
-        await OLocalStorage.init(user.uid);
-        Get.offAll(() => const NavigationMenu());
+      if (role == AppRole.admin) {
+        Get.offAllNamed(ORoutes.dashboard);
       } else {
-        Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
+        if (user.emailVerified) {
+          // initialize user specific storage
+          await OLocalStorage.init(user.uid);
+          Get.offAll(() => const NavigationMenu());
+        } else {
+          Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
+        }
       }
     } else {
-      // Local Storage
-      deviceStorage.writeIfNull('IsFirstTime', true);
-      deviceStorage.read('IsFirstTime') != true
-          ? Get.offAll(() => const LoginScreen())
-          : Get.offAll(() => const OnBoardingScreen());
+      if (role == AppRole.admin) {
+        Get.offAllNamed(ORoutes.login);
+      } else {
+        // Local Storage
+        deviceStorage.writeIfNull('IsFirstTime', true);
+        deviceStorage.read('IsFirstTime') != true
+            ? Get.offAllNamed(ORoutes.login)
+            : Get.offAllNamed(ORoutes.onBoarding);
+      }
     }
   }
 
@@ -200,9 +222,9 @@ class AuthenticationRepository extends GetxController {
   /// [LogoutUser] - Valid for any authentication
   Future<void> logout() async {
     try {
-      await GoogleSignIn().signOut();
+      // await GoogleSignIn().signOut();
       await FirebaseAuth.instance.signOut();
-      Get.offAll(() => const LoginScreen());
+      Get.offAllNamed(ORoutes.login);
     } on FirebaseAuthException catch (e) {
       throw OFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {

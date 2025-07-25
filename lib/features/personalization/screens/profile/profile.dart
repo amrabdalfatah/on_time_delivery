@@ -8,7 +8,6 @@ import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
 import 'package:on_time_delivery/features/personalization/controllers/user_controller.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 
 import 'widgets/change_name.dart';
 import 'widgets/profile_menu.dart';
@@ -85,7 +84,7 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: Dimensions.height15),
               ProfileMenu(
                 title: 'User ID',
-                value: controller.user.value.id,
+                value: controller.user.value.id!,
                 icon: Iconsax.copy,
                 onPressed: () {},
               ),

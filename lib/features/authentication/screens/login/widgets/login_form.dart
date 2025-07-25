@@ -67,8 +67,8 @@ class LoginForm extends StatelessWidget {
                     Obx(
                       () => Checkbox(
                         value: controller.rememberMe.value,
-                        onChanged: (value) => controller.rememberMe.value =
-                            !controller.rememberMe.value,
+                        onChanged: (value) =>
+                            controller.rememberMe.value = value!,
                       ),
                     ),
                     const Text(OTexts.rememberMe),
@@ -89,6 +89,7 @@ class LoginForm extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () => controller.emailAndPasswordSignIn(),
+                // onPressed: () => controller.registerAdmin(),
                 child: const Text(OTexts.signIn),
               ),
             ),

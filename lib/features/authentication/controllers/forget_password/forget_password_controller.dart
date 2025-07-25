@@ -11,17 +11,21 @@ class ForgetPasswordController extends GetxController {
   static ForgetPasswordController get instance => Get.find();
 
   /// Variables
-  final email = TextEditingController();
+  final emailForget = TextEditingController();
   GlobalKey<FormState> forgetPasswordFormKey = GlobalKey<FormState>();
 
   /// Send Reset Password Email
-  sendPasswordResetEmail() async {
+  void sendPasswordResetEmail() async {
+    print('//////////////////////////');
+    print('Sending Password Reset Email');
+    print('//////////////////////////');
+
     try {
       // Start Loading
-      FullScreenLoader.openLoadingDialog(
-        'Processing your request....',
-        OImages.appLogoPng,
-      );
+      // FullScreenLoader.openLoadingDialog(
+      //   'Processing your request....',
+      //   OImages.appLogoPng,
+      // );
 
       // Check Internet Connectivity
       final isConnected = await NetworkManager.instance.isConnected();
@@ -29,6 +33,7 @@ class ForgetPasswordController extends GetxController {
         FullScreenLoader.stopLoading();
         return;
       }
+      print('validate before');
 
       // Form Validation
       if (!forgetPasswordFormKey.currentState!.validate()) {
@@ -36,8 +41,10 @@ class ForgetPasswordController extends GetxController {
         return;
       }
 
+      print('validate not working');
+
       await AuthenticationRepository.instance.sendPasswordResetEmail(
-        email.text.trim(),
+        emailForget.text.trim(),
       );
 
       // remove loader
@@ -50,7 +57,7 @@ class ForgetPasswordController extends GetxController {
       );
 
       // Redirect
-      Get.to(() => ResetPasswordScreen(email: email.text.trim()));
+      Get.to(() => ResetPasswordScreen(email: emailForget.text.trim()));
     } catch (e) {
       FullScreenLoader.stopLoading();
       OLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());

@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:on_time_delivery/common/widgets/success_screen/success_screen.dart';
 import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
+import 'package:on_time_delivery/utils/constants/enums.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
 import 'package:on_time_delivery/utils/constants/texts.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
@@ -53,7 +54,8 @@ class VerifyEmailController extends GetxController {
             image: OImages.appLogoPng,
             title: OTexts.yourAccountCreatedTitle,
             subTitle: OTexts.yourAccountCreatedSubTitle,
-            onPressed: () => AuthenticationRepository.instance.screenRedirect(),
+            onPressed: () =>
+                AuthenticationRepository.instance.screenRedirect(AppRole.user),
           ),
         ); // Adjust the route as needed
       }
@@ -69,7 +71,8 @@ class VerifyEmailController extends GetxController {
           image: OImages.appLogoPng,
           title: OTexts.yourAccountCreatedTitle,
           subTitle: OTexts.yourAccountCreatedSubTitle,
-          onPressed: () => AuthenticationRepository.instance.screenRedirect(),
+          onPressed: () =>
+              AuthenticationRepository.instance.screenRedirect(AppRole.user),
         ),
       ); // Adjust the route as needed
     }

@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: OAppTheme.lightTheme,
       darkTheme: OAppTheme.darkTheme,
       getPages: AppRoutes.pages,
-      initialRoute: ORoutes.home,
+      initialRoute: ORoutes.login,
       unknownRoute: GetPage(
         name: '/page-not-found',
         page: () => const Scaffold(body: Center(child: Text("Page Not Found"))),

@@ -14,4 +14,4 @@ enum PaymentMethod {
   paytm,
 }
 
-enum Persons { admin, service, business, customer }
+enum AppRole { admin, service, business, user }

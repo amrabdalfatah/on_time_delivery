@@ -37,13 +37,9 @@ class UserRepository extends GetxController {
     try {
       final documentSnapshot = await _db
           .collection('Users')
-          .doc(AuthenticationRepository.instance.authUser.uid)
+          .doc(AuthenticationRepository.instance.authUser!.uid)
           .get();
-      if (documentSnapshot.exists) {
-        return UserModel.fromSnapshot(documentSnapshot);
-      } else {
-        return UserModel.empty();
-      }
+      return UserModel.fromSnapshot(documentSnapshot);
     } on FirebaseException catch (e) {
       throw OFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -78,7 +74,7 @@ class UserRepository extends GetxController {
     try {
       await _db
           .collection('Users')
-          .doc(AuthenticationRepository.instance.authUser.uid)
+          .doc(AuthenticationRepository.instance.authUser!.uid)
           .update(json);
     } on FirebaseException catch (e) {
       throw OFirebaseException(e.code).message;

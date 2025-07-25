@@ -7,9 +7,11 @@ import 'package:on_time_delivery/utils/popups/loaders.dart';
 
 class NetworkManager extends GetxController {
   static NetworkManager get instance => Get.find();
+
   final Connectivity _connectivity = Connectivity();
-  late StreamSubscription<ConnectivityResult> _connectivitySubscription;
-  final Rx<ConnectivityResult> _connectionStatus = ConnectivityResult.none.obs;
+  late StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
+  final RxList<ConnectivityResult> _connectionStatus =
+      <ConnectivityResult>[].obs;
 
   @override
   void onInit() {
@@ -19,9 +21,9 @@ class NetworkManager extends GetxController {
     );
   }
 
-  Future<void> _updateConnectionStatus(ConnectivityResult result) async {
+  Future<void> _updateConnectionStatus(List<ConnectivityResult> result) async {
     _connectionStatus.value = result;
-    if (_connectionStatus.value == ConnectivityResult.none) {
+    if (result.contains(ConnectivityResult.none)) {
       OLoaders.customToast(message: 'No Internet Connection');
     }
   }
@@ -30,7 +32,7 @@ class NetworkManager extends GetxController {
   Future<bool> isConnected() async {
     try {
       final result = await _connectivity.checkConnectivity();
-      if (result == ConnectivityResult.none) {
+      if (result.any((element) => element == ConnectivityResult.none)) {
         return false;
       } else {
         return true;

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:on_time_delivery/common/widgets/products/cart/coupon_widget.dart';
-import 'package:on_time_delivery/common/widgets/success_screen/success_screen.dart';
 import 'package:on_time_delivery/features/shop/controllers/product/cart_controller.dart';
 import 'package:on_time_delivery/features/shop/controllers/product/order_controller.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/widgets/cart_items.dart';
@@ -46,8 +45,8 @@ class CheckoutScreen extends StatelessWidget {
               const SizedBox(height: OSizes.spaceBtwSections),
 
               /// Coupon TextField
-              // CouponCode(),
-              // const SizedBox(height: OSizes.spaceBtwSections),
+              CouponCode(),
+              const SizedBox(height: OSizes.spaceBtwSections),
 
               /// Billing Section
               RoundedContainer(

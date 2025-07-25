@@ -5,11 +5,13 @@ import 'package:on_time_delivery/common/widgets/appbar/appbar.dart';
 import 'package:on_time_delivery/common/widgets/custom_shapes/containers/primary_header_container.dart';
 import 'package:on_time_delivery/common/widgets/list_tiles/settings_menu_tile.dart';
 import 'package:on_time_delivery/common/widgets/list_tiles/user_profile_tile.dart';
+import 'package:on_time_delivery/common/widgets/products/cart/coupon_widget.dart';
 import 'package:on_time_delivery/common/widgets/texts/section_heading.dart';
 import 'package:on_time_delivery/data/repositories/authentication/authentication_repository.dart';
 import 'package:on_time_delivery/features/personalization/screens/address/address.dart';
 import 'package:on_time_delivery/features/personalization/screens/profile/profile.dart';
 import 'package:on_time_delivery/features/shop/screens/cart/cart.dart';
+import 'package:on_time_delivery/features/shop/screens/coupons/coupon_screen.dart';
 import 'package:on_time_delivery/features/shop/screens/order/order.dart';
 import 'package:on_time_delivery/utils/constants/colors.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
@@ -86,7 +88,7 @@ class SettingsScreen extends StatelessWidget {
                     icon: Iconsax.discount_shape,
                     title: 'My Coupons',
                     subTitle: 'List of all the discounted coupons',
-                    onTap: () {},
+                    onTap: () => Get.to(() => CouponScreen()),
                   ),
                   SettingsMenuTile(
                     icon: Iconsax.notification,

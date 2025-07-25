@@ -9,7 +9,6 @@ import 'package:on_time_delivery/features/personalization/models/user_model.dart
 import 'package:on_time_delivery/features/personalization/screens/profile/widgets/re_authenticate_user_login_form.dart';
 import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import 'package:on_time_delivery/utils/constants/image_strings.dart';
-import 'package:on_time_delivery/utils/constants/sizes.dart';
 import 'package:on_time_delivery/utils/helpers/network_manager.dart';
 import 'package:on_time_delivery/utils/popups/full_screen_loader.dart';
 import 'package:on_time_delivery/utils/popups/loaders.dart';
@@ -34,13 +33,16 @@ class UserController extends GetxController {
   }
 
   /// Fetch User record
-  Future<void> fetchUserRecord() async {
+  Future<UserModel> fetchUserRecord() async {
     try {
       profileLoading.value = true;
       final user = await userRepository.fetchUserDetails();
       this.user(user);
+      return user;
     } catch (e) {
+      OLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
       user(UserModel.empty());
+      return UserModel.empty();
     } finally {
       profileLoading.value = false;
     }
@@ -51,7 +53,7 @@ class UserController extends GetxController {
     try {
       await fetchUserRecord();
 
-      if (user.value.id.isEmpty) {
+      if (user.value.id!.isEmpty) {
         if (userCredential != null) {
           // Convert Name to first and last name
           final nameParts = UserModel.nameParts(

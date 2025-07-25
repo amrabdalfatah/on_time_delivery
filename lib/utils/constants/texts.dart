@@ -1,4 +1,6 @@
 class OTexts {
+  static const String adminEmail = 'admin@ontime.com';
+  static const String adminPassword = 'Admin@123';
   // Global texts
   static const String and = "and ";
   static const String skip = "Skip";

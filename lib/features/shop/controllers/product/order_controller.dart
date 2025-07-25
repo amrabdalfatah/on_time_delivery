@@ -41,7 +41,7 @@ class OrderController extends GetxController {
         OImages.appLogoPng,
       );
 
-      final userId = AuthenticationRepository.instance.authUser.uid;
+      final userId = AuthenticationRepository.instance.authUser!.uid;
       if (userId.isEmpty) return;
 
       final order = OrderModel(

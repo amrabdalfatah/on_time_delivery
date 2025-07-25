@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:on_time_delivery/features/admin/screens/dashboard/dashboard_screen.dart';
 import 'package:on_time_delivery/features/authentication/screens/login/login.dart';
 import 'package:on_time_delivery/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:on_time_delivery/features/authentication/screens/password_conf/forget_password.dart';
@@ -34,7 +35,7 @@ class AppRoutes {
     GetPage(name: ORoutes.userAddress, page: () => const UserAddressScreen()),
     GetPage(name: ORoutes.signup, page: () => const SignupScreen()),
     GetPage(name: ORoutes.verifyEmail, page: () => const VerifyEmailScreen()),
-    GetPage(name: ORoutes.signIn, page: () => const LoginScreen()),
+    GetPage(name: ORoutes.login, page: () => const LoginScreen()),
     GetPage(
       name: ORoutes.forgetPassword,
       page: () => const ForgetPasswordScreen(),
@@ -42,16 +43,11 @@ class AppRoutes {
     GetPage(name: ORoutes.onBoarding, page: () => const OnBoardingScreen()),
 
     /// Admin Routes
-    // GetPage(
-    //   name: ORoutes.login,
-    //   page: () => const AdminLoginScreen(),
-    //   middlewares: [ORouteMiddleware()],
-    // ),
-    // GetPage(
-    //   name: ORoutes.dashboard,
-    //   page: () => const DashboardScreen(),
-    //   middlewares: [ORouteMiddleware()],
-    // ),
+    GetPage(
+      name: ORoutes.dashboard,
+      page: () => const DashboardScreen(),
+      middlewares: [ORouteMiddleware()],
+    ),
     // GetPage(
     //   name: ORoutes.dashboard,
     //   page: () => const DashboardScreen(),
