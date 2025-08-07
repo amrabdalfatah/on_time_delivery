@@ -28,8 +28,8 @@ class UserController extends GetxController {
 
   @override
   void onInit() {
-    super.onInit();
     fetchUserRecord();
+    super.onInit();
   }
 
   /// Fetch User record
@@ -37,7 +37,7 @@ class UserController extends GetxController {
     try {
       profileLoading.value = true;
       final user = await userRepository.fetchUserDetails();
-      this.user(user);
+      this.user.value = user;
       return user;
     } catch (e) {
       OLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());

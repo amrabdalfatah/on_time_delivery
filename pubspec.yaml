@@ -36,7 +36,7 @@ dependencies:
   http: ^1.4.0
   html: ^0.15.6
   fl_chart: ^0.66.2
-  data_table_2: ^2.5.9
+  data_table_2: ^2.6.0
   url_strategy: ^0.2.0
 
   # icons

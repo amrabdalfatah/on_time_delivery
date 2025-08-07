@@ -9,24 +9,22 @@ class DesktopLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
-        children: [
-          const Expanded(child: OSidebar()),
-          Expanded(
-            flex: 5,
-            child: Column(
-              children: [
-                /// Header
-                const AppHeader(),
+    return Row(
+      children: [
+        const Expanded(child: OSidebar()),
+        Expanded(
+          flex: 5,
+          child: Column(
+            children: [
+              /// Header
+              const AppHeader(),
 
-                /// Body
-                body ?? const SizedBox(),
-              ],
-            ),
+              /// Body
+              Expanded(child: body ?? const SizedBox()),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

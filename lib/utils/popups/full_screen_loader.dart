@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:on_time_delivery/utils/constants/dimensions.dart';
 import '../../common/widgets/loaders/animation_loader.dart';
 import '../constants/colors.dart';
 import '../helpers/helper_functions.dart';
@@ -25,7 +26,7 @@ class FullScreenLoader {
           height: double.infinity,
           child: Column(
             children: [
-              const SizedBox(height: 250),
+              SizedBox(height: Dimensions.height100 * 2.5),
               AnimationLoaderWidget(text: text, animation: animation),
             ],
           ),
